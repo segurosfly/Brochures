@@ -1,0 +1,44 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Cyber Week · Recursos de campaña · SegurosFly</title><link rel="stylesheet" href="estilos.css"><style>body>.espera{display:none}html:not(.kit-abierto) body>:not(.espera):not(script){display:none}html:not(.kit-abierto) body>.espera{display:block}</style>
+<script>
+const aperturaKit = Date.parse('2026-11-29T09:00:00-05:00');
+function mostrarKit() {
+  document.documentElement.classList.add('kit-abierto');
+}
+if (Date.now() >= aperturaKit || new URLSearchParams(location.search).get('revision') === '1') mostrarKit();
+else if (aperturaKit - Date.now() < 2147483647) setTimeout(mostrarKit, aperturaKit - Date.now());
+</script></head>
+<body><div class="espera wrap"><h1>Kit comercial de Cyber Week</h1><p>Disponible el domingo 29 de noviembre a las 9:00 a. m., hora de Bogotá.</p></div><header class="top"><div class="wrap"><div><p class="eb">SegurosFly · Equipo comercial</p><h1><i>CYBER <span class="oro">WEEK</span></i> <small>2026 · Recursos de campaña</small></h1><p class="lead">70% OFF en tu asistencia de viaje · 30 de noviembre al 7 de diciembre</p></div><nav><a class="btn oro" href="#kit">Ver kit de WhatsApp</a><a class="btn" href="#cupon">Cupón y mensaje</a></nav></div></header>
+<main class="wrap">
+<section id="hero"><h2><span class="num">1</span> El hero de la web</h2><p>Vista previa de campaña. El botón de cotización lleva al sitio público con la promoción vigente.</p><iframe title="Vista previa del hero de Cyber Week" src="hero.html"></iframe><img class="solo-print" src="piezas/general-hsm.jpg" alt="Cyber Week · 70% OFF"></section>
+<section id="concepto"><h2><span class="num">2</span> La campaña en cuatro puntos</h2><div class="grid4">
+<div class="card"><span class="eb">Concepto</span><p class="big"><i>CYBER <span class="oro">WEEK</span></i></p><p>Más que un seguro de viaje. Para viajar tranquilo.</p></div>
+<div class="card"><span class="eb">Oferta</span><p class="big oro">70% OFF</p><p>Descuento sobre la asistencia de viaje en los planes de la promoción.</p></div>
+<div class="card"><span class="eb">Vigencia</span><p class="big">30 nov — 7 dic</p><p>Ambos días incluidos, hora de Bogotá.</p></div>
+<div class="card"><span class="eb">Mensaje</span><p class="big">Respaldo 24/7</p><p>Abre con asistencia médica. Elige el beneficio que le importa a ese viajero.</p></div></div></section>
+<section id="kit"><h2><span class="num">3</span> Kit para el equipo comercial</h2><p>Elige el tema según la conversación. Copia la imagen y el texto para WhatsApp Web o Kommo. Desde el celular puedes descargar el JPG.</p>
+<p>¿Vas a ofrecer un descuento adicional? <a class="enlace" href="#cupon">Preparar cupón y mensaje</a></p>
+<label for="ir-tema">Ir a un tema </label><select id="ir-tema"><option value="">Seleccionar…</option><!--OPCIONES--></select>
+<div class="kit"><!--PIEZAS--></div></section>
+<section id="cupon"><h2><span class="num">4</span> Generador de cupón adicional</h2><p>Prepara el pase de abordar y el mensaje para WhatsApp o Kommo. Utiliza el porcentaje y la vigencia del cupón que tengas autorizado en el CMS.</p><div class="nota">El porcentaje adicional se aplica sobre el precio de la asistencia ya rebajado. Generar la imagen aquí no crea el cupón en el CMS.</div>
+<details class="nota"><summary>Importar cupón del CMS</summary><p>En Cupones, elige «Copiar para el pase». Pega aquí los datos del cupón y añade el nombre del viajero en el formulario.</p><label for="cu-importar">Datos copiados del CMS</label><textarea id="cu-importar" rows="2"></textarea><button type="button" id="cu-cargar">Cargar cupón</button><p id="cu-error" role="status"></p></details>
+<p id="cu-origen" role="status"></p><div class="cupon"><form id="cu-form" onsubmit="return false">
+<label>Descuento adicional (%)<input id="cu-pct" type="number" min="1" max="90" step="0.01" required placeholder="Porcentaje del cupón"></label>
+<label>Para quién<select id="cu-seg"><option>SOLO PARA TI</option><option>¿YA TIENES TU VUELO?</option><option>¿VIAJAN EN GRUPO?</option><option>¿VIAJAS A EUROPA?</option><option value="__otro">Otro texto…</option></select><input id="cu-seg-otro" maxlength="40" placeholder="Texto personalizado" style="display:none"></label>
+<label>Hasta · fecha y hora de Bogotá<input id="cu-vence" type="datetime-local" min="2026-11-30T00:00" max="2026-12-07T23:59" required></label>
+<label>Cliente (opcional)<input id="cu-cliente" maxlength="22"></label><label>Asesor (opcional)<input id="cu-asesor" maxlength="16"></label><label>Código (opcional)<input id="cu-codigo" maxlength="50"></label>
+<label>Color del pase<select id="cu-paleta"><option value="cielo">Azul cielo</option><option value="atardecer">Atardecer dorado</option></select></label>
+<label>Formato<select id="cu-formato"><option value="hsm">Plantilla HSM · 1600 × 837</option><option value="chat">Chat · 1080 × 1080</option></select></label><small>La hora que elijas se comunica al viajero. El CMS controla la vigencia por día.</small><div class="acciones"><button id="cu-jpg" class="btn oro" type="button" disabled>Descargar JPG</button><button id="cu-copiar" type="button" disabled>Copiar imagen</button></div></form>
+<div class="cu-vista"><canvas id="cu-canvas" aria-label="Vista previa del pase de abordar"></canvas><p id="cu-estado" role="status"></p>
+<div class="msg"><div class="mh"><label for="cu-mensaje"><b>Mensaje para el cliente</b></label><button type="button" id="cu-copiar-mensaje" data-texto disabled>Copiar mensaje</button></div>
+<textarea id="cu-mensaje" readonly rows="4" placeholder="Completa los datos del cupón para ver el mensaje."></textarea></div></div></div></section>
+<section id="pilares"><h2><span class="num">5</span> Qué decimos y en qué orden</h2><table><thead><tr><th>Prioridad</th><th>Mensaje</th><th>Cómo usarlo</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Asistencia médica 24/7</td><td>Empieza por el respaldo durante el viaje.</td></tr>
+<tr><td class="n">2</td><td>70 % en asistencia de viaje</td><td>Al recuperar una cotización, confirma destino y fechas y comparte los precios finales disponibles.</td></tr>
+<tr><td class="n">3</td><td>Beneficios según el plan</td><td>Comprueba eSIM, equipaje y condiciones en la opción cotizada.</td></tr>
+<tr><td class="n">4</td><td>Complementos</td><td>Presenta Tech Protection con su precio aparte.</td></tr></tbody></table></section>
+<section id="calendario"><h2><span class="num">6</span> Calendario y anuncios</h2><table><thead><tr><th>Fecha</th><th>Uso comercial</th></tr></thead><tbody><tr><td>30 nov</td><td>Apertura. Comparte la pieza general una vez vigente el 70 %.</td></tr><tr><td>1–6 dic</td><td>Seguimiento según destino, fecha de salida o beneficio consultado.</td></tr><tr><td>7 dic</td><td>Último día. Usa la pieza de cierre.</td></tr></tbody></table><p>Reels preparados para Ads · <a class="enlace" href="https://www.instagram.com/p/DR0SQ9YipRO/">Ver primer reel</a> · <a class="enlace" href="https://www.instagram.com/p/DRu0O7Risbl/">Ver segundo reel</a></p></section>
+<section id="marca"><h2><span class="num">7</span> Colores y tipografía</h2><div class="paleta"><div class="color"><span style="background:#123550"></span><b>Azul medianoche</b><code>#123550</code></div><div class="color"><span style="background:#F8B133"></span><b>Oro</b><code>#F8B133</code></div><div class="color"><span style="background:#6A9CD9"></span><b>Azul claro</b><code>#6A9CD9</code></div><div class="color"><span style="background:white"></span><b>Blanco</b><code>#FFFFFF</code></div></div><p>Exo 2 Black para la oferta, Black Italic para el nombre de la campaña y SemiBold para los mensajes.</p></section>
+<section id="reglas"><h2><span class="num">8</span> Antes de enviar</h2><ul><li>Verifica el precio final en la cotización vigente del viajero.</li><li>Menciona únicamente los beneficios incluidos en el plan elegido.</li><li>Reserva la pieza «Último día» para el 7 de diciembre. Desde el 8, retira estas piezas de los estados y las respuestas rápidas.</li></ul></section>
+<section id="datos"><h2><span class="num">9</span> Recursos de campaña</h2><div class="acciones no-print"><a class="btn" href="campana.json" download>Descargar textos y datos</a><button type="button" onclick="window.print()">Imprimir o guardar PDF</button></div></section>
+</main><footer class="wrap"><p>SegurosFly · Cyber Week 2026 · Uso interno</p></footer><script src="recursos.js"></script><script src="generador-cupon.js"></script><script src="generador.js"></script></body></html>
