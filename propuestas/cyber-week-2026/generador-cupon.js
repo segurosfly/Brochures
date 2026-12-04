@@ -49,6 +49,7 @@
       codigo: ($('cu-codigo').value || '').trim(),
       paleta: paletas[$('cu-paleta').value],
       formato: $('cu-formato').value,
+      diseno: $('cu-diseno') ? $('cu-diseno').value : 'pase',
     }
   }
 
@@ -150,10 +151,114 @@
     texto(ctx, 'segurosfly.com', W - 56, H - 34, { peso: 900, tam: 44, color: acento, alin: 'right' })
   }
 
+  /* Fondo común (foto de la ventanilla oscurecida) + logo y CYBER WEEK arriba. */
+  function fondoYCabecera(ctx, W, H, acento, conCyber = true) {
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H)
+    const r = ctx.createRadialGradient(W / 2, H, 30, W / 2, H, W * 0.62)
+    r.addColorStop(0, 'rgba(106,156,217,.45)'); r.addColorStop(0.38, 'rgba(18,53,80,.8)'); r.addColorStop(1, 'rgba(0,0,0,0)')
+    ctx.fillStyle = r; ctx.fillRect(0, 0, W, H)
+    if (imgs.fondo) {
+      const escala = Math.max(W / imgs.fondo.width, H / imgs.fondo.height)
+      ctx.drawImage(imgs.fondo, (W-imgs.fondo.width*escala)/2, (H-imgs.fondo.height*escala)/2, imgs.fondo.width*escala, imgs.fondo.height*escala)
+      ctx.fillStyle = 'rgba(8,29,46,.80)'; ctx.fillRect(0,0,W,H)
+    }
+    if (imgs.logo) { const h = 210; ctx.drawImage(imgs.logo, 20, -16, imgs.logo.width * h / imgs.logo.height, h) }
+    if (conCyber) {
+      texto(ctx, 'WEEK', W - 52, 122, { peso: 900, tam: 84, color: acento, alin: 'right', estilo: 'italic' })
+      ctx.font = 'italic 900 84px "Exo 2"'
+      const a = ctx.measureText('WEEK').width
+      texto(ctx, 'CYBER', W - 52 - a - 22, 122, { peso: 900, tam: 84, color: '#fff', alin: 'right', estilo: 'italic' })
+    }
+  }
+  function pie(ctx, W, H, acento) {
+    texto(ctx, '✚  Asistencia médica 24/7', 56, H - 34, { peso: 800, tam: 40, max: 760 })
+    texto(ctx, 'segurosfly.com', W - 56, H - 34, { peso: 900, tam: 44, color: acento, alin: 'right' })
+  }
+
+  /* Variante 2 «70% + X% OFF» (04/12/2026, Wilker): la suma de descuentos, SIN fecha en la imagen (la vigencia va
+   * en el mensaje). Para que no se lea como «85 % de descuento», una línea aclara que el X % va sobre el precio
+   * con 70 % OFF. */
+  function dibujarSuma(cv, d) {
+    const {acento} = d.paleta
+    const W = 1600, H = 837
+    cv.width = W; cv.height = H
+    const ctx = cv.getContext('2d')
+    fondoYCabecera(ctx, W, H, acento)
+    texto(ctx, d.seg || 'CUPÓN ADICIONAL', W / 2, 262, { peso: 900, tam: 52, color: acento, alin: 'center', esp: 5, max: 1300 })
+    // 70% + X% OFF, centrado, cada parte con su color.
+    const partes = [['70%', '#fff'], [' + ', acento], [`${d.pct}%`, acento], [' OFF', '#fff']]
+    let tam = 250
+    const ancho = (t) => { ctx.font = `italic 900 ${t}px "Exo 2"`; return partes.reduce((a, [p]) => a + ctx.measureText(p).width, 0) }
+    while (ancho(tam) > 1480 && tam > 100) tam -= 4
+    let x = (W - ancho(tam)) / 2
+    partes.forEach(([p, c]) => {
+      ctx.font = `italic 900 ${tam}px "Exo 2"`; ctx.fillStyle = c; ctx.textAlign = 'left'; ctx.fillText(p, x, 520)
+      x += ctx.measureText(p).width
+    })
+    texto(ctx, 'en tu asistencia de viaje', W / 2, 600, { peso: 800, tam: 58, alin: 'center', max: 1300 })
+    texto(ctx, `El ${d.pct}% extra se aplica sobre el precio con 70% OFF`, W / 2, 660, { peso: 700, tam: 34, color: '#c8d3de', alin: 'center', max: 1300 })
+    const extra = [d.cliente ? `Para ${d.cliente}` : '', d.codigo ? `Código ${d.codigo}` : ''].filter(Boolean).join('  ·  ')
+    if (extra) {
+      ctx.font = '900 44px "Exo 2"'
+      const w = Math.min(ctx.measureText(extra).width + 80, 1300)
+      ctx.fillStyle = acento; rr(ctx, (W - w) / 2, 690, w, 64, 32); ctx.fill()
+      texto(ctx, extra, W / 2, 737, { peso: 900, tam: 44, color: '#0a1a28', alin: 'center', max: w - 60 })
+      texto(ctx, 'segurosfly.com', W - 56, H - 20, { peso: 900, tam: 36, color: acento, alin: 'right' })
+    } else {
+      pie(ctx, W, H, acento)
+    }
+  }
+
+  /* Variante 3 «Etiqueta de equipaje» (04/12/2026): la etiqueta con el +X % y, a la derecha, para quién y hasta
+   * cuándo. Misma regla de legibilidad: nada por debajo de 30 px. */
+  function dibujarEtiqueta(cv, d) {
+    const {acento, talon: colorTalon} = d.paleta
+    const W = 1600, H = 837
+    cv.width = W; cv.height = H
+    const ctx = cv.getContext('2d')
+    fondoYCabecera(ctx, W, H, acento, false)
+    // Etiqueta inclinada con su ojal y cordón.
+    ctx.save(); ctx.translate(150, 205); ctx.rotate(-4 * Math.PI / 180)
+    const TW = 720, TH = 520
+    ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(70, TH / 2); ctx.bezierCurveTo(-60, TH / 2 - 120, -110, 40, -150, -60); ctx.stroke()
+    ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16
+    const g = ctx.createLinearGradient(0, 0, 0, TH); g.addColorStop(0, colorTalon); g.addColorStop(1, acento)
+    ctx.fillStyle = g; ctx.beginPath()
+    ctx.moveTo(130, 0); ctx.lineTo(TW - 30, 0); ctx.arcTo(TW, 0, TW, 30, 30); ctx.lineTo(TW, TH - 30); ctx.arcTo(TW, TH, TW - 30, TH, 30)
+    ctx.lineTo(130, TH); ctx.lineTo(0, TH - 130); ctx.lineTo(0, 130); ctx.closePath(); ctx.fill()
+    ctx.shadowColor = 'transparent'
+    ctx.fillStyle = '#0a1a28'; ctx.beginPath(); ctx.arc(70, TH / 2, 26, 0, 7); ctx.fill()
+    ctx.strokeStyle = 'rgba(10,26,40,.5)'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(70, TH / 2, 36, 0, 7); ctx.stroke()
+    const oscuro = '#0a1a28', ix = 150
+    texto(ctx, 'CUPÓN ADICIONAL', ix, 96, { peso: 900, tam: 40, color: 'rgba(10,26,40,.8)', esp: 3, max: TW - ix - 40 })
+    texto(ctx, `+${d.pct}%`, ix - 6, 300, { peso: 900, tam: 230, color: oscuro, max: TW - ix - 40 })
+    texto(ctx, 'EXTRA', ix, 380, { peso: 900, tam: 84, color: oscuro, estilo: 'italic', max: TW - ix - 40 })
+    texto(ctx, 'sobre el 70% OFF', ix, 452, { peso: 800, tam: 50, color: oscuro, max: TW - ix - 40 })
+    ctx.restore()
+    // Derecha: CYBER WEEK, para quién, hasta cuándo, código.
+    const RX = 960, RW = W - RX - 56
+    texto(ctx, 'CYBER', RX, 250, { peso: 900, tam: 110, estilo: 'italic', max: RW })
+    texto(ctx, 'WEEK', RX, 360, { peso: 900, tam: 110, color: acento, estilo: 'italic', max: RW })
+    texto(ctx, d.cliente ? `Para ${d.cliente}` : (d.seg ? d.seg.charAt(0) + d.seg.slice(1).toLowerCase() : 'Solo para ti'), RX, 452, { peso: 900, tam: 54, max: RW })
+    texto(ctx, `Hasta ${fechaCorta(d.vence).toLowerCase() === 'hoy' ? 'hoy' : fechaCorta(d.vence)} · ${hora12(d.vence)}`, RX, 526, { peso: 800, tam: 46, color: acento, max: RW })
+    texto(ctx, 'hora de Bogotá', RX, 570, { peso: 700, tam: 32, color: '#c8d3de', max: RW })
+    if (d.codigo) {
+      ctx.strokeStyle = acento; ctx.lineWidth = 5; rr(ctx, RX, 608, RW, 92, 18); ctx.stroke()
+      texto(ctx, `Código ${d.codigo}`, RX + RW / 2, 670, { peso: 900, tam: 48, alin: 'center', max: RW - 40 })
+    }
+    pie(ctx, W, H, acento)
+  }
+
+  function dibujarBase(cv, d) {
+    if (d.diseno === 'suma') dibujarSuma(cv, d)
+    else if (d.diseno === 'etiqueta') dibujarEtiqueta(cv, d)
+    else dibujarHSM(cv, d)
+  }
+
   /* Versión chat 1080×1080: la pieza base escalada sobre fondo negro, con título arriba. */
   function dibujarChat(cv, d) {
     const {acento, brillo} = d.paleta
-    const base = document.createElement('canvas'); dibujarHSM(base, d)
+    const base = document.createElement('canvas'); dibujarBase(base, d)
     cv.width = 1080; cv.height = 1080
     const ctx = cv.getContext('2d')
     ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 1080, 1080)
@@ -162,7 +267,7 @@
     const gl = ctx.createRadialGradient(540, 120, 10, 540, 120, 520); gl.addColorStop(0, brillo); gl.addColorStop(1, 'rgba(248,177,51,0)')
     ctx.fillStyle = gl; ctx.fillRect(0, 0, 1080, 300)
     texto(ctx, 'TIENES UN', 540, 150, { peso: 800, tam: 30, color: acento, alin: 'center', esp: 6 })
-    texto(ctx, `${d.pct}% EXTRA`, 540, 240, { peso: 900, tam: 96, color: '#fff', alin: 'center', estilo: 'italic', max: 980 })
+    texto(ctx, d.diseno === 'suma' ? 'CUPÓN EXTRA' : `${d.pct}% EXTRA`, 540, 240, { peso: 900, tam: 96, color: '#fff', alin: 'center', estilo: 'italic', max: 980 })
     ctx.drawImage(base, 0, 0, 1600, 837, 0, 290, 1080, 565)
     texto(ctx, 'Responde este chat para aplicarlo', 540, 950, { peso: 800, tam: 34, alin: 'center' })
     texto(ctx, 'Adicional al descuento Cyber Week de la web', 540, 1000, { peso: 600, tam: 24, color: '#c8ccd2', alin: 'center' })
@@ -177,7 +282,7 @@
     $('cu-copiar-mensaje').disabled = !valido
     if (!valido) d.pct = '—'
     const cv = $('cu-canvas')
-    if (d.formato === 'chat') dibujarChat(cv, d); else dibujarHSM(cv, d)
+    if (d.formato === 'chat') dibujarChat(cv, d); else dibujarBase(cv, d)
 
   }
 
@@ -185,7 +290,7 @@
     const d = datos()
     const f = `${d.vence.getFullYear()}${String(d.vence.getMonth() + 1).padStart(2, '0')}${String(d.vence.getDate()).padStart(2, '0')}`
     const cli = d.cliente ? '-' + d.cliente.normalize('NFD').replace(/[^\w]+/g, '-').toLowerCase().replace(/-+$/,'') : ''
-    return `cupon-cyber-${d.pct}pct-${f}${cli}-${d.formato === 'chat' ? '1080x1080' : '1600x837'}.jpg`
+    return `cupon-cyber-${d.diseno}-${d.pct}pct-${f}${cli}-${d.formato === 'chat' ? '1080x1080' : '1600x837'}.jpg`
   }
 
   function importarCupon() {
