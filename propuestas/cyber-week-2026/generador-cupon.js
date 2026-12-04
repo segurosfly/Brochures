@@ -75,7 +75,12 @@
   }
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r) }
 
-  /* Pieza base 1600×837 (plantilla de mensaje / adjunto). */
+  /* Pieza base 1600×837 (plantilla de mensaje / adjunto).
+   * 03/12/2026 (Wilker): en el celular la imagen se ve a ~330 px de ancho (≈ 1/5 del tamaño real) y los detalles
+   * pequeños no se leían. Solo queda lo esencial, en letra grande: para quién, el % EXTRA, sobre qué se suma,
+   * hasta cuándo y (si hay) el código o el nombre. Fuera: aliados, letra legal, beneficios secundarios, código de
+   * barras y campos decorativos del talón. Regla: nada por debajo de 30 px (≈ 6 px en el celular) y lo que hay que
+   * leer, de 44 px para arriba. «Asistencia médica 24/7» sigue como único beneficio (lo principal primero). */
   function dibujarHSM(cv, d) {
     const {acento, talon: colorTalon} = d.paleta
     const W = 1600, H = 837
@@ -88,66 +93,61 @@
     if (imgs.fondo) {
       const escala = Math.max(W / imgs.fondo.width, H / imgs.fondo.height)
       ctx.drawImage(imgs.fondo, (W-imgs.fondo.width*escala)/2, (H-imgs.fondo.height*escala)/2, imgs.fondo.width*escala, imgs.fondo.height*escala)
-      ctx.fillStyle = 'rgba(8,29,46,.72)'; ctx.fillRect(0,0,W,H)
+      ctx.fillStyle = 'rgba(8,29,46,.78)'; ctx.fillRect(0,0,W,H)
     }
 
-    if (imgs.logo) { const h = 150; ctx.drawImage(imgs.logo, 40, 44, imgs.logo.width * h / imgs.logo.height, h) }
-    texto(ctx, d.seg || 'CUPÓN ADICIONAL', 900, 92, { peso: 800, tam: 22, color: acento, alin: 'center', max: 760, esp: 5 })
-    texto(ctx, 'CYBER', 890, 174, { peso: 900, tam: 76, color: '#fff', alin: 'right', estilo: 'italic' })
-    texto(ctx, 'WEEK', 912, 174, { peso: 900, tam: 76, color: acento, alin: 'left', estilo: 'italic' })
+    // Arriba: logo a la izquierda y CYBER WEEK a la derecha.
+    if (imgs.logo) { const h = 210; ctx.drawImage(imgs.logo, 20, -16, imgs.logo.width * h / imgs.logo.height, h) }
+    texto(ctx, 'WEEK', W - 52, 122, { peso: 900, tam: 84, color: acento, alin: 'right', estilo: 'italic' })
+    ctx.font = 'italic 900 84px "Exo 2"'
+    const anchoWeek = ctx.measureText('WEEK').width
+    texto(ctx, 'CYBER', W - 52 - anchoWeek - 22, 122, { peso: 900, tam: 84, color: '#fff', alin: 'right', estilo: 'italic' })
 
-    const fecha = fechaCorta(d.vence), hora = hora12(d.vence)
-    // pase
-    ctx.save(); ctx.translate(215, 228); ctx.rotate(-2.2 * Math.PI / 180)
-    ctx.shadowColor = 'rgba(0,0,0,.75)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18
-    ctx.fillStyle = '#123550'; rr(ctx, 0, 0, 1040, 440, 26); ctx.fill(); ctx.shadowColor = 'transparent'
-    ctx.strokeStyle = '#2a2a30'; ctx.lineWidth = 2; ctx.stroke()
-    ctx.fillStyle = '#0B263C'; ctx.beginPath(); ctx.moveTo(26, 0); ctx.lineTo(780, 0); ctx.lineTo(780, 70); ctx.lineTo(0, 70); ctx.lineTo(0, 26); ctx.arcTo(0, 0, 26, 0, 26); ctx.fill()
-    texto(ctx, 'PASE DE ABORDAR', 40, 47, { peso: 900, tam: 25, esp: 6 })
-    texto(ctx, 'CUPÓN ADICIONAL · CYBER WEEK', 740, 47, { peso: 900, tam: 17, color: acento, alin: 'right', esp: 3, max: 400 })
-    texto(ctx, inicioImportado ? 'DESDE' : 'PROMOCIÓN', 40, 118, { peso: 800, tam: 15, color: '#9aa3ad', esp: 2.4 })
-    texto(ctx, inicioImportado ? fechaAbreviada(new Date(inicioImportado + 'T12:00')) : 'Cyber Week', 40, 178, { peso: 900, tam: 40, max: 185 })
-    ctx.setLineDash([7, 7]); ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(200, 158); ctx.lineTo(500, 158); ctx.stroke(); ctx.setLineDash([])
-    ctx.fillStyle = acento; ctx.beginPath(); ctx.ellipse(350, 158, 18, 4, 0, 0, 7); ctx.fill(); ctx.beginPath(); ctx.moveTo(345, 156); ctx.lineTo(337, 146); ctx.lineTo(342, 146); ctx.lineTo(354, 156); ctx.fill(); ctx.beginPath(); ctx.moveTo(345, 160); ctx.lineTo(338, 170); ctx.lineTo(343, 170); ctx.lineTo(354, 160); ctx.fill()
-    texto(ctx, 'HASTA', 740, 118, { peso: 800, tam: 15, color: '#9aa3ad', alin: 'right', esp: 2.4 })
-    texto(ctx, fechaAbreviada(d.vence), 740, 167, { peso: 900, tam: 48, alin: 'right', max: 240 })
-    texto(ctx, hora + ' · Bogotá', 740, 196, { peso: 700, tam: 20, alin: 'right', max: 240 })
-    texto(ctx, 'PARA', 40, 236, { peso: 800, tam: 15, color: '#9aa3ad', esp: 2.4 })
-    texto(ctx, d.cliente || 'Ti, viajero', 40, 274, { peso: 800, tam: 32, max: 330 })
-    texto(ctx, 'CIERRE DE PUERTA', 40, 324, { peso: 800, tam: 15, color: '#9aa3ad', esp: 2.4 })
-    texto(ctx, `${fecha} · ${hora}`, 40, 362, { peso: 900, tam: 32, color: acento, max: 330 })
-    texto(ctx, 'EXTRA', 740, 232, { peso: 900, tam: 20, alin: 'right', esp: 5 })
-    texto(ctx, `${d.pct}%`, 752, 360, { peso: 900, tam: 150, color: acento, alin: 'right', max: 400 })
-    texto(ctx, 'DE DESCUENTO ADICIONAL', 740, 400, { peso: 900, tam: 18, alin: 'right', esp: 3, max: 400 })
-    ctx.setLineDash([9, 9]); ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(782, 20); ctx.lineTo(782, 420); ctx.stroke(); ctx.setLineDash([])
-    const tg = ctx.createLinearGradient(0, 0, 0, 440); tg.addColorStop(0, colorTalon); tg.addColorStop(1, acento)
-    ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(790, 0); ctx.lineTo(1014, 0); ctx.arcTo(1040, 0, 1040, 26, 26); ctx.lineTo(1040, 414); ctx.arcTo(1040, 440, 1014, 440, 26); ctx.lineTo(790, 440); ctx.fill()
-    const talon = [['EMBARQUE', esHoy(d.vence) ? 'Solo por hoy' : `Hasta el ${d.vence.getDate()} ${MESES[d.vence.getMonth()]}`], ['PUERTA', d.asesor ? `Asesor: ${d.asesor}` : 'Tu asesor'], ['ASIENTO', 'Con respaldo']]
-    talon.forEach(([l, v], i) => {
-      texto(ctx, l, 818, 72 + i * 64, { peso: 800, tam: 14, color: 'rgba(10,10,10,.7)', esp: 2.4 })
-      texto(ctx, v, 818, 100 + i * 64, { peso: 900, tam: 24, color: '#0a0a0a', max: 200 })
-    })
-    ctx.save(); ctx.translate(822, 250); ctx.rotate(-0.12)
-    ctx.strokeStyle = '#0a0a0a'; ctx.lineWidth = 4; rr(ctx, 0, 0, 196, 52, 10); ctx.stroke()
-    texto(ctx, d.codigo ? `CÓDIGO ${d.codigo}` : 'ÚLTIMO LLAMADO', 98, 35, { peso: 900, tam: 21, color: '#0a0a0a', alin: 'center', max: 176, esp: 2 })
+    // Pase: parte principal (izquierda) + talón (derecha).
+    const X = 48, Y = 178, PW = 1504, PH = 560, CORTE = 1010
+    ctx.save()
+    ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 16
+    ctx.fillStyle = '#123550'; rr(ctx, X, Y, PW, PH, 34); ctx.fill()
     ctx.restore()
-    ctx.fillStyle = '#0a0a0a'; for (let i = 0; i < 27; i++) ctx.fillRect(820 + i * 7.4, 338, i % 3 ? 2.2 : 4.4, 50)
-    ctx.restore()
+    const tg = ctx.createLinearGradient(0, Y, 0, Y + PH); tg.addColorStop(0, colorTalon); tg.addColorStop(1, acento)
+    ctx.fillStyle = tg; ctx.beginPath(); ctx.moveTo(X + CORTE, Y); ctx.lineTo(X + PW - 34, Y); ctx.arcTo(X + PW, Y, X + PW, Y + 34, 34)
+    ctx.lineTo(X + PW, Y + PH - 34); ctx.arcTo(X + PW, Y + PH, X + PW - 34, Y + PH, 34); ctx.lineTo(X + CORTE, Y + PH); ctx.fill()
+    ctx.setLineDash([16, 14]); ctx.strokeStyle = '#000'; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(X + CORTE, Y + 24); ctx.lineTo(X + CORTE, Y + PH - 24); ctx.stroke(); ctx.setLineDash([])
 
-    // beneficios: lo principal primero
-    const benef = ['✚  Asistencia médica 24/7', 'eSIM gratis*', 'Salas VIP*']
-    let bx = 300
-    benef.forEach((b) => { texto(ctx, b, bx, 647, { peso: 800, tam: 21 }); ctx.font = '800 21px "Exo 2"'; bx += ctx.measureText(b).width + 52 })
+    // Principal: para quién · % EXTRA · sobre qué se suma.
+    const MX = X + 64
+    texto(ctx, d.seg || 'CUPÓN ADICIONAL', MX, Y + 92, { peso: 900, tam: 46, color: acento, max: CORTE - 128, esp: 4 })
+    const pct = `${d.pct}%`
+    const tamPct = fit(ctx, pct, 900, 290, 600)
+    ctx.font = `900 ${tamPct}px "Exo 2"`
+    const anchoPct = ctx.measureText(pct).width
+    texto(ctx, pct, MX - 8, Y + 380, { peso: 900, tam: tamPct, color: acento })
+    const ex = MX + anchoPct + 28, libre = X + CORTE - 48 - ex
+    texto(ctx, 'EXTRA', ex, Y + 268, { peso: 900, tam: 104, max: libre, estilo: 'italic' })
+    texto(ctx, 'de descuento', ex, Y + 336, { peso: 800, tam: 50, max: libre })
+    const sobre = d.cliente ? `${d.cliente}, sumado al 70% OFF` : 'Sumado al 70% OFF de la web'
+    texto(ctx, sobre, MX, Y + 478, { peso: 800, tam: 50, max: CORTE - 128 })
 
+    // Talón: hasta cuándo + código (o nombre, o «último llamado»).
+    const TX = X + CORTE + 48, TW = PW - CORTE - 96, oscuro = '#0a1a28'
+    texto(ctx, 'VÁLIDO HASTA', TX, Y + 86, { peso: 900, tam: 36, color: 'rgba(10,26,40,.75)', esp: 3, max: TW })
+    texto(ctx, fechaCorta(d.vence), TX, Y + 190, { peso: 900, tam: 92, color: oscuro, max: TW })
+    texto(ctx, hora12(d.vence), TX, Y + 262, { peso: 900, tam: 60, color: oscuro, max: TW })
+    texto(ctx, 'hora de Bogotá', TX, Y + 306, { peso: 800, tam: 32, color: 'rgba(10,26,40,.75)', max: TW })
+    ctx.setLineDash([10, 10]); ctx.strokeStyle = 'rgba(10,26,40,.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(TX, Y + 350); ctx.lineTo(TX + TW, Y + 350); ctx.stroke(); ctx.setLineDash([])
+    if (d.codigo) {
+      texto(ctx, 'TU CÓDIGO', TX, Y + 410, { peso: 900, tam: 34, color: 'rgba(10,26,40,.75)', esp: 3, max: TW })
+      texto(ctx, d.codigo, TX, Y + 486, { peso: 900, tam: 64, color: oscuro, max: TW })
+    } else {
+      ctx.save(); ctx.translate(TX + TW / 2, Y + 448); ctx.rotate(-0.08)
+      ctx.strokeStyle = oscuro; ctx.lineWidth = 6; rr(ctx, -TW / 2, -52, TW, 104, 16); ctx.stroke()
+      texto(ctx, 'ÚLTIMO LLAMADO', 0, 18, { peso: 900, tam: 46, color: oscuro, alin: 'center', max: TW - 40, esp: 2 })
+      ctx.restore()
+    }
 
-    // pie
-    ctx.fillStyle = '#0B263C'; ctx.fillRect(0, H - 80, W, 80); ctx.fillStyle = acento; ctx.globalAlpha = 0.7; ctx.fillRect(0, H - 80, W, 2); ctx.globalAlpha = 1
-    texto(ctx, 'Nuestros aliados', 40, H - 44, { peso: 700, tam: 17, color: '#c8ccd2' })
-    texto(ctx, 'en cada detalle', 40, H - 22, { peso: 700, tam: 17, color: '#c8ccd2' })
-    let ax = 330
-    ;(imgs.aliados || []).forEach((im) => { if (!im) return; const h = 30, w = im.width * h / im.height; ctx.globalAlpha = 0.9; ctx.drawImage(im, ax, H - 56, w, h); ctx.globalAlpha = 1; ax += w + 46 })
-    texto(ctx, 'segurosfly.com', W - 40, H - 46, { peso: 900, tam: 26, color: acento, alin: 'right' })
-    texto(ctx, `Adicional al descuento de la web, sobre ese precio · *En planes seleccionados · Válido hasta ${fecha.toLowerCase()} ${hora}`, W - 40, H - 20, { peso: 600, tam: 14, color: '#c8ccd2', alin: 'right', max: 1000 })
+    // Pie: el beneficio principal y la web.
+    texto(ctx, '✚  Asistencia médica 24/7', 56, H - 34, { peso: 800, tam: 40, max: 760 })
+    texto(ctx, 'segurosfly.com', W - 56, H - 34, { peso: 900, tam: 44, color: acento, alin: 'right' })
   }
 
   /* Versión chat 1080×1080: la pieza base escalada sobre fondo negro, con título arriba. */
