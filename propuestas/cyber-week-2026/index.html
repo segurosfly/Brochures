@@ -36,6 +36,7 @@ else if (aperturaKit - Date.now() < 2147483647) setTimeout(mostrarKit, aperturaK
 <label>Hasta · fecha y hora de Bogotá<input id="cu-vence" type="datetime-local" min="2026-11-30T00:00" max="2026-12-07T23:59" required></label>
 <label>Cliente (opcional)<input id="cu-cliente" maxlength="22"></label><label>Asesor (opcional)<input id="cu-asesor" maxlength="16"></label><label>Código (opcional)<input id="cu-codigo" maxlength="50"></label>
 <label>Diseño<select id="cu-diseno"><option value="pase">Pase de abordar (con vigencia)</option><option value="suma">70% + X% OFF (sin fecha en la imagen)</option><option value="etiqueta">Etiqueta de equipaje</option></select></label>
+<label id="cu-desc-campo" style="display:none">Descripción (opcional)<input id="cu-desc" maxlength="70" placeholder="Ej.: Válido para tu viaje a Europa"></label>
 <label>Color del pase<select id="cu-paleta"><option value="cielo">Azul cielo</option><option value="atardecer">Atardecer dorado</option></select></label>
 <label>Formato<select id="cu-formato"><option value="hsm">Plantilla HSM · 1600 × 837</option><option value="chat">Chat · 1080 × 1080</option></select></label><small>La hora que elijas se comunica al viajero. El CMS controla la vigencia por día.</small><div class="acciones"><button id="cu-jpg" class="btn oro" type="button" disabled>Descargar JPG</button><button id="cu-copiar" type="button" disabled>Copiar imagen</button></div></form>
 <div class="cu-vista"><canvas id="cu-canvas" aria-label="Vista previa del pase de abordar"></canvas><p id="cu-estado" role="status"></p>

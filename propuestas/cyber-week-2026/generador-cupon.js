@@ -50,6 +50,7 @@
       paleta: paletas[$('cu-paleta').value],
       formato: $('cu-formato').value,
       diseno: $('cu-diseno') ? $('cu-diseno').value : 'pase',
+      desc: ($('cu-desc') ? $('cu-desc').value : '').trim(),
     }
   }
 
@@ -176,8 +177,8 @@
   }
 
   /* Variante 2 «70% + X% OFF» (04/12/2026, Wilker): la suma de descuentos, SIN fecha en la imagen (la vigencia va
-   * en el mensaje). Para que no se lea como «85 % de descuento», una línea aclara que el X % va sobre el precio
-   * con 70 % OFF. */
+   * en el mensaje). Debajo, una «Descripción» opcional que escribe el asesor (campo cu-desc; vacío = no sale).
+   * Ojo: «70% + X%» puede leerse como la suma; el X % va sobre el precio con 70 % OFF y eso lo explica el mensaje. */
   function dibujarSuma(cv, d) {
     const {acento} = d.paleta
     const W = 1600, H = 837
@@ -196,7 +197,7 @@
       x += ctx.measureText(p).width
     })
     texto(ctx, 'en tu asistencia de viaje', W / 2, 600, { peso: 800, tam: 58, alin: 'center', max: 1300 })
-    texto(ctx, `El ${d.pct}% extra se aplica sobre el precio con 70% OFF`, W / 2, 660, { peso: 700, tam: 34, color: '#c8d3de', alin: 'center', max: 1300 })
+    if (d.desc) texto(ctx, d.desc, W / 2, 664, { peso: 800, tam: 42, color: '#d6e0ea', alin: 'center', max: 1400 })
     const extra = [d.cliente ? `Para ${d.cliente}` : '', d.codigo ? `Código ${d.codigo}` : ''].filter(Boolean).join('  ·  ')
     if (extra) {
       ctx.font = '900 44px "Exo 2"'
@@ -274,6 +275,7 @@
   }
 
   function render() {
+    if ($('cu-desc-campo')) $('cu-desc-campo').style.display = $('cu-diseno').value === 'suma' ? '' : 'none'
     const valido = $('cu-form').checkValidity()
     $('cu-jpg').disabled = $('cu-copiar').disabled = !valido
     $('cu-estado').textContent = valido ? '' : 'Completa el porcentaje y una vigencia dentro de Cyber Week para generar el pase.'
