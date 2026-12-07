@@ -1,0 +1,116 @@
+{
+  "nombre": "Promo Fin de Año 2026",
+  "oferta": "70% OFF",
+  "producto": "en tu asistencia de viaje",
+  "vigencia": "8 al 31 de diciembre de 2026",
+  "temas": [
+    {
+      "id": "general",
+      "nombre": "Apertura de la Promo Fin de Año",
+      "etiqueta": "General",
+      "uso": "Primer contacto o estado de lanzamiento.",
+      "titulo": [
+        "Más que un",
+        "seguro de viaje."
+      ],
+      "apoyo": "Asistencia médica 24/7",
+      "mensaje": "¿Tienes un viaje en mente? En nuestra Promo Fin de Año tienes 70 % de descuento en tu asistencia de viaje. Dime tu destino y tus fechas y te ayudo a comparar planes."
+    },
+    {
+      "id": "recuperacion",
+      "nombre": "Recuperar una cotización",
+      "etiqueta": "Seguimiento",
+      "uso": "Para quien ya recibió una cotización.",
+      "titulo": [
+        "¿Retomamos",
+        "tu cotización?"
+      ],
+      "apoyo": "Revisa tus opciones con un asesor",
+      "mensaje": "¿Siguen en pie tus fechas de viaje? Puedo actualizar tu cotización con el descuento de la Promo Fin de Año y enviarte dos opciones con su precio final. ¿Te las paso?"
+    },
+    {
+      "id": "vuelo",
+      "nombre": "Vuelo comprado",
+      "etiqueta": "Antes de viajar",
+      "uso": "Cuando el viajero ya reservó sus pasajes.",
+      "titulo": [
+        "Ya tienes",
+        "tu vuelo."
+      ],
+      "apoyo": "Viaja con asistencia médica 24/7",
+      "mensaje": "Ya tienes el vuelo. ¿Revisamos la asistencia para esas fechas? Te ayudo a elegir un plan con asistencia médica 24/7 y el descuento de la Promo Fin de Año."
+    },
+    {
+      "id": "europa",
+      "nombre": "Viajes a Europa",
+      "etiqueta": "Destino",
+      "uso": "Para consultas sobre Europa y el espacio Schengen.",
+      "titulo": [
+        "¿Europa en",
+        "tus planes?"
+      ],
+      "apoyo": "Compara coberturas para tu itinerario",
+      "mensaje": "¿Qué países de Europa vas a visitar? Con tu itinerario y tus fechas puedo mostrarte los planes disponibles y revisar contigo la cobertura que necesitas."
+    },
+    {
+      "id": "argentina",
+      "nombre": "Viajes a Argentina",
+      "etiqueta": "Destino",
+      "uso": "Para viajeros con destino a Argentina.",
+      "titulo": [
+        "Próxima escala,",
+        "Argentina."
+      ],
+      "apoyo": "Asistencia médica durante tu viaje",
+      "mensaje": "¿Cuándo viajas a Argentina? Puedo cotizar la asistencia para tu estadía y mostrarte qué incluye cada plan con el descuento de la Promo Fin de Año."
+    },
+    {
+      "id": "esim",
+      "nombre": "Datos al aterrizar",
+      "etiqueta": "eSIM",
+      "uso": "Cuando el viajero pregunta por conectividad.",
+      "titulo": [
+        "Aterriza con",
+        "datos móviles."
+      ],
+      "apoyo": "eSIM incluida en planes seleccionados",
+      "mensaje": "Además de la asistencia médica, hay planes que incluyen una eSIM. ¿A dónde viajas? Te confirmo qué opción aplica para tu destino y cuántos datos incluye."
+    },
+    {
+      "id": "tech",
+      "nombre": "Viaje con dispositivos",
+      "etiqueta": "Complemento",
+      "uso": "Cuando el viajero lleva laptop, cámara o celular.",
+      "titulo": [
+        "¿Viajas con",
+        "tus equipos?"
+      ],
+      "apoyo": "Tech Protection es un complemento de pago",
+      "mensaje": "Si llevas laptop, cámara o celular, podemos revisar Tech Protection junto con tu asistencia. Te muestro el precio del plan y el del complemento por separado."
+    },
+    {
+      "id": "familia",
+      "nombre": "Viaje en familia",
+      "etiqueta": "Grupo",
+      "uso": "Cuando viaja más de una persona.",
+      "titulo": [
+        "La familia viaja",
+        "acompañada."
+      ],
+      "apoyo": "Asistencia médica 24/7 durante el viaje",
+      "mensaje": "¿Cuántas personas viajan y qué edades tienen? Con el destino y las fechas te preparo las opciones para tu familia con el descuento de la Promo Fin de Año."
+    },
+    {
+      "id": "cierre",
+      "nombre": "Último día",
+      "etiqueta": "31 de diciembre",
+      "uso": "Usar únicamente el jueves 31 de diciembre.",
+      "titulo": [
+        "Último día de la",
+        "Promo Fin de Año."
+      ],
+      "apoyo": "31 de diciembre · cierre de campaña",
+      "mensaje": "Hoy, 31 de diciembre, termina el 70 % de descuento en tu asistencia de viaje de nuestra Promo Fin de Año. ¿Quieres que revisemos el precio final para tus fechas?"
+    }
+  ]
+}
