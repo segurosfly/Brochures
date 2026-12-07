@@ -38,7 +38,7 @@ def pieza(tema, formato):
     linea(campana["producto"],.66 + .092 * u/h,.041,"SemiBold")
     linea(tema["apoyo"],.833,.031,"SemiBold")
     d.line((x,.89*h,w-x,.89*h),fill="#7a93a4",width=2)
-    linea("8 — 31 DIC 2026    /    segurosfly.com",.925,.027,"SemiBold")
+    linea("HASTA EL 31 DIC 2026    /    segurosfly.com",.925,.027,"SemiBold")
     im.save(AQUI / f"piezas/{tema['id']}-{formato}.jpg",quality=89,optimize=True)
 for tema in campana["temas"]:
     for formato in formatos:

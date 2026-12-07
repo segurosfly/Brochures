@@ -308,7 +308,7 @@
           !diaValido(c.desde) || !diaValido(c.hasta)) {
         throw new Error('Copia de nuevo el cupón desde el CMS.')
       }
-      const desde = [c.desde, '2026-12-08'].sort().pop()
+      const desde = [c.desde, '2026-12-06'].sort().pop()
       const fin = [c.hasta, '2026-12-31'].sort()[0]
       if (fin < desde || fin < diaBogota()) throw new Error('El cupón está vencido o su vigencia queda fuera de la Promo Fin de Año.')
       inicioImportado = desde
