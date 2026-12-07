@@ -256,8 +256,70 @@
     else dibujarHSM(cv, d)
   }
 
-  /* Versión chat 1080×1080: la pieza base escalada sobre fondo negro, con título arriba. */
+  /* Versión chat 1080×1080, armada para el cuadrado (07/12/2026, Wilker). Antes era la pieza horizontal encogida
+   * dentro de un cuadro negro: a ~330 px en WhatsApp el nombre, el código y la fecha quedaban en 8–9 px y «% EXTRA»
+   * salía dos veces. Ahora, sobre la foto a sangre: 1) el nombre abre la pieza, 2) «% EXTRA» enorme, 3) pase con
+   * fecha límite y código a 2–3× de tamaño, 4) una sola acción en dorado, como TEXTO (no botón: la imagen no se
+   * puede pulsar). La variante «suma» conserva la versión envuelta (va sin fecha en la imagen, decisión del 04/12). */
   function dibujarChat(cv, d) {
+    if (d.diseno === 'suma') return dibujarChatEnvuelto(cv, d)
+    const {acento, talon: colorTalon} = d.paleta
+    const W = 1080, H = 1080, M = 60
+    cv.width = W; cv.height = H
+    const ctx = cv.getContext('2d')
+    ctx.fillStyle = '#0b1a2a'; ctx.fillRect(0, 0, W, H)
+    if (imgs.fondo) {
+      const e = Math.max(W / imgs.fondo.width, H / imgs.fondo.height)
+      const fw = imgs.fondo.width * e, fh = imgs.fondo.height * e
+      ctx.drawImage(imgs.fondo, (W - fw) * 0.62, (H - fh) / 2, fw, fh)
+    }
+    const g = ctx.createLinearGradient(0, 0, 0, H)
+    g.addColorStop(0, 'rgba(6,20,34,.55)'); g.addColorStop(.35, 'rgba(6,20,34,.74)'); g.addColorStop(.7, 'rgba(6,20,34,.9)'); g.addColorStop(1, 'rgba(6,20,34,.97)')
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
+
+    // Cabecera: logo y FIN DE AÑO.
+    if (imgs.logo) { const h = 150; ctx.drawImage(imgs.logo, 14, 8, imgs.logo.width * h / imgs.logo.height, h) }
+    texto(ctx, 'AÑO', W - M, 102, { peso: 900, tam: 56, color: acento, alin: 'right' })
+    ctx.font = '900 56px "Exo 2"'
+    texto(ctx, 'FIN DE', W - M - ctx.measureText('AÑO').width - 16, 102, { peso: 900, tam: 56, alin: 'right' })
+
+    // Gancho personal + % EXTRA + sobre qué se suma.
+    const gancho = d.cliente ? `${d.cliente}, tienes un` : (d.seg && d.seg !== 'CUPÓN ADICIONAL' ? `${d.seg} · tienes un` : 'Tienes un')
+    texto(ctx, gancho.toUpperCase(), M, 300, { peso: 900, tam: 46, color: acento, esp: 4, max: W - 2 * M })
+    texto(ctx, `${d.pct}% EXTRA`, M - 8, 452, { peso: 900, tam: 196, estilo: 'italic', max: W - 2 * M + 10 })
+    texto(ctx, 'sumado al 70% OFF de tu asistencia de viaje', M, 522, { peso: 800, tam: 40, color: '#e6edf3', max: W - 2 * M })
+
+    // Pase: fecha límite (izquierda) y código o «último llamado» (talón dorado).
+    const Y = 578, PH = 216, PW = W - 2 * M, CORTE = 500
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10
+    ctx.fillStyle = '#123550'; rr(ctx, M, Y, PW, PH, 26); ctx.fill(); ctx.restore()
+    const tg = ctx.createLinearGradient(0, Y, 0, Y + PH); tg.addColorStop(0, colorTalon); tg.addColorStop(1, acento)
+    ctx.fillStyle = tg; rr(ctx, M + CORTE, Y, PW - CORTE, PH, [0, 26, 26, 0]); ctx.fill()
+    ctx.setLineDash([10, 10]); ctx.strokeStyle = '#0a1a28'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(M + CORTE, Y + 14); ctx.lineTo(M + CORTE, Y + PH - 14); ctx.stroke(); ctx.setLineDash([])
+    const IX = M + 40, IW = CORTE - 70
+    texto(ctx, 'VÁLIDO HASTA', IX, Y + 62, { peso: 900, tam: 30, color: acento, esp: 3, max: IW })
+    texto(ctx, fechaCorta(d.vence), IX, Y + 134, { peso: 900, tam: 66, max: IW })
+    texto(ctx, `${hora12(d.vence)} · hora de Bogotá`, IX, Y + 182, { peso: 700, tam: 30, color: '#c8d3de', max: IW })
+    const TX = M + CORTE + 40, TW = PW - CORTE - 70, oscuro = '#0a1a28'
+    if (d.codigo) {
+      texto(ctx, 'TU CÓDIGO', TX, Y + 62, { peso: 900, tam: 30, color: 'rgba(10,26,40,.75)', esp: 3, max: TW })
+      texto(ctx, d.codigo, TX, Y + 142, { peso: 900, tam: 70, color: oscuro, max: TW })
+    } else {
+      ctx.save(); ctx.translate(TX + TW / 2, Y + PH / 2); ctx.rotate(-0.08)
+      ctx.strokeStyle = oscuro; ctx.lineWidth = 5; rr(ctx, -TW / 2, -46, TW, 92, 14); ctx.stroke()
+      texto(ctx, 'ÚLTIMO LLAMADO', 0, 16, { peso: 900, tam: 42, color: oscuro, alin: 'center', max: TW - 36, esp: 2 })
+      ctx.restore()
+    }
+
+    // Una sola acción, en texto dorado (no parece botón).
+    texto(ctx, 'Responde este chat y te lo aplico →', M, 900, { peso: 900, tam: 50, color: acento, max: W - 2 * M })
+    ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.fillRect(M, 968, W - 2 * M, 2)
+    texto(ctx, '✚  Asistencia médica internacional 24/7', M, 1028, { peso: 800, tam: 32, max: 640 })
+    texto(ctx, 'segurosfly.com', W - M, 1028, { peso: 900, tam: 32, color: acento, alin: 'right' })
+  }
+
+  /* Versión envuelta (la pieza base escalada sobre fondo negro): solo para la variante «suma». */
+  function dibujarChatEnvuelto(cv, d) {
     const {acento, brillo} = d.paleta
     const base = document.createElement('canvas'); dibujarBase(base, d)
     cv.width = 1080; cv.height = 1080
