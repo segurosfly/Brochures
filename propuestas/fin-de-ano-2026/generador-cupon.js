@@ -278,14 +278,16 @@
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H)
 
     // Cabecera: logo y FIN DE AÑO.
-    if (imgs.logo) { const h = 150; ctx.drawImage(imgs.logo, 14, 8, imgs.logo.width * h / imgs.logo.height, h) }
+    if (imgs.logo) { const h = 230; ctx.drawImage(imgs.logo, 4, -26, imgs.logo.width * h / imgs.logo.height, h) }
     texto(ctx, 'AÑO', W - M, 102, { peso: 900, tam: 56, color: acento, alin: 'right' })
     ctx.font = '900 56px "Exo 2"'
     texto(ctx, 'FIN DE', W - M - ctx.measureText('AÑO').width - 16, 102, { peso: 900, tam: 56, alin: 'right' })
 
     // Gancho personal + % EXTRA + sobre qué se suma.
-    const gancho = d.cliente ? `${d.cliente}, tienes un` : (d.seg && d.seg !== 'CUPÓN ADICIONAL' ? `${d.seg} · tienes un` : 'Tienes un')
-    texto(ctx, gancho.toUpperCase(), M, 300, { peso: 900, tam: 46, color: acento, esp: 4, max: W - 2 * M })
+    // Solo el primer nombre: más cercano y siempre cabe («María Fernanda Rodríguez» → «MARÍA»).
+    const nombre = d.cliente.split(/\s+/)[0]
+    const gancho = nombre ? `${nombre}, tienes un` : 'Tienes un'
+    texto(ctx, gancho.toUpperCase(), M, 300, { peso: 900, tam: 46, color: acento, esp: 4, max: W - 2 * M - 120 })
     texto(ctx, `${d.pct}% EXTRA`, M - 8, 452, { peso: 900, tam: 196, estilo: 'italic', max: W - 2 * M + 10 })
     texto(ctx, 'sumado al 70% OFF de tu asistencia de viaje', M, 522, { peso: 800, tam: 40, color: '#e6edf3', max: W - 2 * M })
 
