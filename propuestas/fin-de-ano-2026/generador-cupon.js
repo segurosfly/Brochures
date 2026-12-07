@@ -8,7 +8,7 @@
  * Reglas (docs/CENTRAL-MATERIALES-HSM.md):
  * - Es un descuento ADICIONAL al de la web, aplicado SOBRE ese precio.
  * - El % tiene que existir como cupón en el CMS antes de enviarlo.
- * - Lo principal primero: «Asistencia médica 24/7» va de primer beneficio.
+ * - Lo principal primero: «Asistencia médica internacional 24/7» va de primer beneficio.
  *
  * Recibe las imágenes (logo y aliados en blanco) en window.CUPON_ASSETS.
  */
@@ -82,7 +82,7 @@
    * pequeños no se leían. Solo queda lo esencial, en letra grande: para quién, el % EXTRA, sobre qué se suma,
    * hasta cuándo y (si hay) el código o el nombre. Fuera: aliados, letra legal, beneficios secundarios, código de
    * barras y campos decorativos del talón. Regla: nada por debajo de 30 px (≈ 6 px en el celular) y lo que hay que
-   * leer, de 44 px para arriba. «Asistencia médica 24/7» sigue como único beneficio (lo principal primero). */
+   * leer, de 44 px para arriba. «Asistencia médica internacional 24/7» sigue como único beneficio (lo principal primero). */
   function dibujarHSM(cv, d) {
     const {acento, talon: colorTalon} = d.paleta
     const W = 1600, H = 837
@@ -148,7 +148,7 @@
     }
 
     // Pie: el beneficio principal y la web.
-    texto(ctx, '✚  Asistencia médica 24/7', 56, H - 34, { peso: 800, tam: 40, max: 760 })
+    texto(ctx, '✚  Asistencia médica internacional 24/7', 56, H - 34, { peso: 800, tam: 40, max: 760 })
     texto(ctx, 'segurosfly.com', W - 56, H - 34, { peso: 900, tam: 44, color: acento, alin: 'right' })
   }
 
@@ -172,7 +172,7 @@
     }
   }
   function pie(ctx, W, H, acento) {
-    texto(ctx, '✚  Asistencia médica 24/7', 56, H - 34, { peso: 800, tam: 40, max: 760 })
+    texto(ctx, '✚  Asistencia médica internacional 24/7', 56, H - 34, { peso: 800, tam: 40, max: 760 })
     texto(ctx, 'segurosfly.com', W - 56, H - 34, { peso: 900, tam: 44, color: acento, alin: 'right' })
   }
 

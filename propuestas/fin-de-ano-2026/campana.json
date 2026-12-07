@@ -13,7 +13,7 @@
         "Más que un",
         "seguro de viaje."
       ],
-      "apoyo": "Asistencia médica 24/7",
+      "apoyo": "Asistencia médica internacional 24/7",
       "mensaje": "¿Tienes un viaje en mente? En nuestra Promo Fin de Año tienes 70 % de descuento en tu asistencia de viaje. Dime tu destino y tus fechas y te ayudo a comparar planes."
     },
     {
@@ -37,8 +37,8 @@
         "Ya tienes",
         "tu vuelo."
       ],
-      "apoyo": "Viaja con asistencia médica 24/7",
-      "mensaje": "Ya tienes el vuelo. ¿Revisamos la asistencia para esas fechas? Te ayudo a elegir un plan con asistencia médica 24/7 y el descuento de la Promo Fin de Año."
+      "apoyo": "Viaja con asistencia médica internacional 24/7",
+      "mensaje": "Ya tienes el vuelo. ¿Revisamos la asistencia para esas fechas? Te ayudo a elegir un plan con asistencia médica internacional 24/7 y el descuento de la Promo Fin de Año."
     },
     {
       "id": "europa",
@@ -97,7 +97,7 @@
         "La familia viaja",
         "acompañada."
       ],
-      "apoyo": "Asistencia médica 24/7 durante el viaje",
+      "apoyo": "Asistencia médica internacional 24/7 durante el viaje",
       "mensaje": "¿Cuántas personas viajan y qué edades tienen? Con el destino y las fechas te preparo las opciones para tu familia con el descuento de la Promo Fin de Año."
     },
     {
