@@ -6,7 +6,7 @@
   "temas": [
     {
       "id": "general",
-      "foto": "general",
+      "foto": "ala",
       "nombre": "Apertura de la Promo Año Nuevo",
       "etiqueta": "General",
       "uso": "Primer contacto, estado de lanzamiento o plantilla HSM general.",
@@ -19,10 +19,10 @@
     },
     {
       "id": "mexico",
-      "foto": "mexico",
+      "foto": "mujer",
       "nombre": "Clientes en México",
       "etiqueta": "País",
-      "uso": "Para quien paga desde México. Va con la misma foto de la página que ve allá.",
+      "uso": "Para quien paga desde México.",
       "titulo": [
         "Este año *SÍ* viajas",
         "con respaldo."
@@ -32,7 +32,7 @@
     },
     {
       "id": "recuperacion",
-      "foto": "mexico",
+      "foto": "pareja",
       "nombre": "Recuperar una cotización",
       "etiqueta": "Seguimiento",
       "uso": "Para quien ya recibió una cotización. Las de diciembre se recalculan: confirma el precio final antes de enviarlo.",
@@ -45,7 +45,7 @@
     },
     {
       "id": "pendiente",
-      "foto": "general",
+      "foto": "machu",
       "nombre": "El viaje que quedó pendiente",
       "etiqueta": "Reactivar",
       "uso": "Para quien cotizó en 2026 y no compró.",
@@ -58,7 +58,7 @@
     },
     {
       "id": "vuelo",
-      "foto": "mexico",
+      "foto": "mayores",
       "nombre": "Vuelo comprado",
       "etiqueta": "Antes de viajar",
       "uso": "Cuando el viajero ya reservó sus pasajes.",
@@ -71,7 +71,7 @@
     },
     {
       "id": "europa",
-      "foto": "mexico",
+      "foto": "paris",
       "nombre": "Viajes a Europa",
       "etiqueta": "Destino",
       "uso": "Para consultas sobre Europa y el espacio Schengen.",
@@ -84,20 +84,20 @@
     },
     {
       "id": "argentina",
-      "foto": "general",
+      "foto": "ba",
       "nombre": "Viajes a Argentina",
       "etiqueta": "Destino",
       "uso": "Para viajeros con destino a Argentina.",
       "titulo": [
         "Próxima escala,",
-        "Argentina."
+        "*Argentina*."
       ],
       "apoyo": "Asistencia médica durante tu viaje",
       "mensaje": "¿Cuándo viajas a Argentina? Puedo cotizar la asistencia para tu estadía y mostrarte qué incluye cada plan con el descuento de la Promo Año Nuevo."
     },
     {
       "id": "esim",
-      "foto": "mexico",
+      "foto": "metro",
       "nombre": "Datos al aterrizar",
       "etiqueta": "eSIM",
       "uso": "Cuando el viajero pregunta por conectividad.",
@@ -110,7 +110,7 @@
     },
     {
       "id": "tech",
-      "foto": "general",
+      "foto": "zermatt",
       "nombre": "Viaje con dispositivos",
       "etiqueta": "Complemento",
       "uso": "Cuando el viajero lleva laptop, cámara o celular.",
@@ -123,7 +123,7 @@
     },
     {
       "id": "juntos",
-      "foto": "mexico",
+      "foto": "familia",
       "nombre": "Viaje en pareja, familia o grupo",
       "etiqueta": "Grupo",
       "uso": "Cuando viaja más de una persona.",

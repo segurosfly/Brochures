@@ -1,11 +1,12 @@
 """Genera las imágenes de Comercial y la página desde campana.json y los archivos de marca.
 
-Uso: python3 generar.py            (imágenes + index.html)
+Uso: python3 generar.py            (imágenes por tema + index.html)
      python3 generar.py --pagina   (solo index.html)
 
-Año Nuevo 2027 usa las fotos de la portada: caras a la vista y la foto se apaga hacia el azul donde empieza el texto.
-En un título, *así* sale en dorado. Regla de legibilidad (03/12/2026): en WhatsApp la pieza se ve a ~330 px de ancho,
-así que nada por debajo de 30 px en 1600 × 837 ni de 30 px en 1080.
+Diseño del 30/12/2026 (Wilker): el 2027 con una ventanilla de avión en el cero; la foto de la ventanilla cambia por tema
+(media/ventana-*.jpg, ya recortadas). Colores sólidos, sin fundidos. En un título, *así* sale en dorado.
+Las cinco extra-NN-hsm.jpg salen del generador de la página («Extra + Plan Plus»), no de aquí.
+Regla de legibilidad (03/12/2026): en WhatsApp la pieza se ve a ~330 px de ancho, así que nada por debajo de 30 px.
 """
 import base64
 import io
@@ -19,54 +20,51 @@ from PIL import Image, ImageDraw, ImageFont
 AQUI = Path(__file__).resolve().parent
 MARCA = AQUI.parents[2] / "SegurosFly-AI-System/01_BRAND"
 campana = json.loads((AQUI / "campana.json").read_text())
-AZUL, ORO = (11, 31, 49), "#F8B133"
+AZUL, ORO = "#123550", "#F8B133"
 FORMATOS = {"hsm": (1600, 837), "chat": (1080, 1080), "estado": (1080, 1920)}
-# Dónde está la pareja en cada foto (centro horizontal, de 0 a 1).
-CENTRO = {"general": .55, "mexico": .645}
+# Fotos que ofrece el generador para «Extra + Plan Plus».
+FOTOS_EXTRA = ["pareja", "mujer", "familia", "ala", "paris", "metro"]
 
 
 def fuente(estilo, tam):
     return ImageFont.truetype(str(MARCA / f"fonts/Exo2-{estilo}.otf"), round(tam))
 
 
-def fundido(puntos, largo):
-    """Transparencia a lo largo de un eje: [(posición 0–1, opacidad 0–1), …]."""
-    valores = []
-    for i in range(largo):
-        t = i / (largo - 1)
-        for (a, va), (b, vb) in zip(puntos, puntos[1:]):
-            if a <= t <= b:
-                valores.append(round(255 * (va + (vb - va) * (t - a) / (b - a or 1))))
-                break
-        else:
-            valores.append(round(255 * puntos[-1][1]))
-    return valores
+def ovalo(w, h):
+    """Máscara de la ventanilla: rectángulo con esquinas elípticas (46 % × 36 %), suavizada."""
+    e = 4
+    m = Image.new("L", (w * e, h * e), 0)
+    d = ImageDraw.Draw(m)
+    rx, ry = round(w * e * .46), round(h * e * .36)
+    d.rectangle((rx, 0, w * e - rx, h * e), fill=255)
+    d.rectangle((0, ry, w * e, h * e - ry), fill=255)
+    for x in (0, w * e - 2 * rx - 1):
+        for y in (0, h * e - 2 * ry - 1):
+            d.ellipse((x, y, x + 2 * rx, y + 2 * ry), fill=255)
+    return m.resize((w, h), Image.Resampling.LANCZOS)
 
 
-def fondo(tema, formato):
-    """Azul de la campaña con la foto fundida, sin textos."""
-    w, h = FORMATOS[formato]
-    im = Image.new("RGB", (w, h), AZUL)
-    foto = Image.open(AQUI / f"media/foto-{tema['foto']}.jpg").convert("RGB")
-    if formato == "hsm":  # como la portada de computador: foto a la derecha
-        ancho, alto, x0, y0 = round(w * .60), h, round(w * .40), 0
-        escala = alto * 1.06 / foto.height
-        mascara = Image.new("L", (ancho, 1))
-        mascara.putdata(fundido([(0, 0), (.26, 1), (1, 1)], ancho))
-        arriba = .05
-    else:  # como la portada de celular: foto arriba, caras a la vista
-        ancho, alto, x0, y0 = w, round(h * (.66 if formato == "chat" else .60)), 0, 0
-        escala = (1.02 * w / 1260) if formato == "chat" else 1400 / foto.height
-        mascara = Image.new("L", (1, alto))
-        mascara.putdata(fundido([(0, 1), (.50, 1), (.68, .22), (1, 0)] if formato == "chat" else [(0, 1), (.54, 1), (.72, .22), (1, 0)], alto))
-        arriba = {"general": .085, "mexico": .045}[tema["foto"]] if formato == "chat" else 0
-    grande = foto.resize((round(foto.width * escala), round(foto.height * escala)), Image.Resampling.LANCZOS)
-    cx = round(grande.width * CENTRO[tema["foto"]] - ancho * (.56 if formato == "hsm" else .5))
-    cx = max(0, min(cx, grande.width - ancho))
-    cy = max(0, min(round(grande.height * arriba), grande.height - alto))
-    recorte = grande.crop((cx, cy, cx + ancho, cy + alto))
-    im.paste(recorte, (x0, y0), mascara.resize((ancho, alto)))
-    return im
+def ventanilla(im, foto, x, y, w, h):
+    x, y, w, h = map(round, (x, y, w, h))
+    im.paste("white", (x, y), ovalo(w, h))
+    bx, by = round(w * .1), round(h * .075)
+    iw, ih = w - 2 * bx, h - 2 * by
+    dentro = Image.open(AQUI / f"media/ventana-{foto}.jpg").convert("RGB")
+    e = max(iw / dentro.width, ih / dentro.height)
+    dentro = dentro.resize((max(iw, round(dentro.width * e)), max(ih, round(dentro.height * e))), Image.Resampling.LANCZOS)
+    cx, cy = (dentro.width - iw) // 2, (dentro.height - ih) // 2
+    im.paste(dentro.crop((cx, cy, cx + iw, cy + ih)), (x + bx, y + by), ovalo(iw, ih))
+
+
+def anio(im, d, foto, x, base, tam):
+    """2027 en dorado, con la ventanilla en lugar del cero. `base` es la línea donde se apoyan los números."""
+    f = fuente("Black", tam)
+    d.text((x, base), "2", font=f, fill=ORO, anchor="ls")
+    x += d.textlength("2", font=f) + tam * .01
+    w, h = tam * .54, tam * .735
+    ventanilla(im, foto, x, base - tam * .35 - h / 2, w, h)
+    x += w + tam * .022
+    d.text((x, base), "27", font=f, fill=ORO, anchor="ls")
 
 
 def recursos():
@@ -76,73 +74,72 @@ def recursos():
     datos = json.loads(js[js.index("{"):js.rindex("}") + 1])
     datos.pop("fondo", None)
     datos["fotos"] = {}
-    for foto in CENTRO:
+    for foto in FOTOS_EXTRA:
         chico = io.BytesIO()
-        fondo({"foto": foto}, "hsm").crop((640, 0, 1600, 837)).save(chico, "JPEG", quality=86, optimize=True)
+        Image.open(AQUI / f"media/ventana-{foto}.jpg").convert("RGB").resize((350, 507), Image.Resampling.LANCZOS).save(chico, "JPEG", quality=86, optimize=True)
         datos["fotos"][foto] = "data:image/jpeg;base64," + base64.b64encode(chico.getvalue()).decode()
     ruta.write_text("window.CUPON_ASSETS=" + json.dumps(datos) + ";\n")
 
 
 def pieza(tema, formato):
     w, h = FORMATOS[formato]
-    im = fondo(tema, formato)
+    im = Image.new("RGB", (w, h), AZUL)
     d = ImageDraw.Draw(im)
     logo = Image.open(MARCA / "logo/logo_blanco_fondo_oscuro.png").convert("RGBA")
     logo = logo.crop(logo.getbbox())
 
-    def texto(txt, x, y, tam, estilo="Black", color="white", maximo=None, ancla="lm"):
+    def texto(txt, x, y, tam, estilo="Black", color="white", ancla="ls"):
         partes = [(p.strip("*"), ORO if p.startswith("*") else color) for p in re.split(r"(\*[^*]+\*)", txt) if p]
-        while True:
-            f = fuente(estilo, tam)
-            total = sum(d.textlength(p, font=f) for p, _ in partes)
-            if not maximo or total <= maximo or tam <= 30:
-                break
-            tam -= 1
-        if ancla == "mm":
-            x -= total / 2
-        elif ancla == "rm":
-            x -= total
+        f = fuente(estilo, tam)
+        if ancla == "rs":
+            x -= sum(d.textlength(p, font=f) for p, _ in partes)
         for p, c in partes:
-            d.text((x, y), p, font=f, fill=c, anchor="lm")
+            d.text((x, y), p, font=f, fill=c, anchor="ls")
             x += d.textlength(p, font=f)
-        return tam
+        return x
 
-    def pegar_logo(x, y, alto_logo):
-        chico = logo.resize((round(logo.width * alto_logo / logo.height), round(alto_logo)), Image.Resampling.LANCZOS)
-        im.paste(chico, (round(x), round(y)), chico)
+    def pegar_logo(x, y, alto):
+        chico = logo.resize((round(logo.width * alto / logo.height), round(alto)), Image.Resampling.LANCZOS)
+        im.paste(chico, (round(x if x >= 0 else w + x - chico.width), round(y)), chico)
 
-    def pastilla(txt, cx_, cy_, tam):
-        f = fuente("Black", tam)
-        largo = d.textlength(txt, font=f)
-        d.rounded_rectangle((cx_ - largo / 2 - 30, cy_ - tam * .85, cx_ + largo / 2 + 30, cy_ + tam * .85), radius=tam, fill=AZUL)
-        d.text((cx_, cy_), txt, font=f, fill=ORO, anchor="mm")
+    def titulo(x, y, tam, maximo):
+        tam = min(texto_max(d, t, tam, maximo) for t in tema["titulo"])
+        texto(tema["titulo"][0], x, y, tam)
+        texto(tema["titulo"][1], x, y + tam * 1.03, tam)
+
+    pct, off = campana["oferta"].split()
+
+    def oferta(x, y, tam):
+        texto(off, texto(pct, x, y, tam, color=AZUL) + tam * .13, y, tam * .53, color=AZUL)
 
     if formato == "hsm":
-        x, maximo = 76, 680
-        pegar_logo(x - 4, 50, 112)
-        texto("PROMO AÑO NUEVO", x, 232, 40, color=ORO)
-        tam = min(texto_max(d, t, 84, 690) for t in tema["titulo"])
-        texto(tema["titulo"][0], x, 316, tam)
-        texto(tema["titulo"][1], x, 316 + tam * 1.1, tam)
-        texto(campana["oferta"], x, 530, 138, color=ORO)
-        texto(campana["producto"], x, 622, 42, "SemiBold")
-        texto(tema["apoyo"], x, 706, 36, "Black", maximo=maximo)
-        texto("segurosfly.com", x, 772, 34, "SemiBold", color="#c9d6e2")
-    else:
-        m = w / 2
-        y = {"chat": dict(p=476, t=560, o=776, s=868, a=936, pie=1018), "estado": dict(p=850, t=968, o=1250, s=1364, a=1448, pie=1580)}[formato]
-        base = 88 if formato == "chat" else 104
-        pastilla("PROMO AÑO NUEVO", m, y["p"], 34 if formato == "chat" else 40)
-        tam = min(texto_max(d, t, base, w - 110) for t in tema["titulo"])
-        texto(tema["titulo"][0], m, y["t"], tam, ancla="mm")
-        texto(tema["titulo"][1], m, y["t"] + tam * 1.1, tam, ancla="mm")
-        texto(campana["oferta"], m, y["o"], 138 if formato == "chat" else 176, color=ORO, ancla="mm")
-        texto(campana["producto"], m, y["s"], 44 if formato == "chat" else 50, "SemiBold", ancla="mm")
-        texto(tema["apoyo"], m, y["a"], 38 if formato == "chat" else 44, maximo=w - 110, ancla="mm")
-        alto_logo = 82 if formato == "chat" else 104
-        pegar_logo(56, y["pie"] - alto_logo / 2, alto_logo)
-        texto("segurosfly.com", w - 56, y["pie"] + 4, 38 if formato == "chat" else 44, "SemiBold", color="#c9d6e2", ancla="rm")
-    im.save(AQUI / f"piezas/{tema['id']}-{formato}.jpg", quality=88, optimize=True)
+        anio(im, d, tema["foto"], 52, 459, 536)
+        pegar_logo(-44, 54, 106)
+        titulo(64, 604, 84, 860)
+        texto(tema["apoyo"], 66, 774, 36, "SemiBold")
+        d.rectangle((w - 624, h - 326, w, h), fill=ORO)
+        oferta(w - 572, h - 118, 164)
+        texto(campana["producto"], w - 572, h - 48, 42, "SemiBold", AZUL)
+    elif formato == "chat":
+        pegar_logo(52, 44, 124)
+        texto("PROMO AÑO NUEVO", w - 56, 126, 44, color=ORO, ancla="rs")
+        anio(im, d, tema["foto"], 42, 518, 418)
+        titulo(56, 642, 92, w - 110)
+        d.rectangle((0, h - 300, w, h), fill=ORO)
+        oferta(52, h - 78, 200)
+        corte = campana["producto"].rsplit(" de ", 1)
+        texto(corte[0], w - 52, h - 130, 42, "SemiBold", AZUL, "rs")
+        texto("de " + corte[1], w - 52, h - 80, 42, "SemiBold", AZUL, "rs")
+    else:  # estados: arriba y abajo quedan libres para los botones de WhatsApp
+        pegar_logo(64, 250, 140)
+        texto("PROMO AÑO NUEVO", w - 64, 342, 46, color=ORO, ancla="rs")
+        anio(im, d, tema["foto"], 42, 778, 418)
+        titulo(64, 952, 100, w - 128)
+        texto(tema["apoyo"], 66, 1150, 44, "SemiBold")
+        d.rectangle((0, 1230, w, 1606), fill=ORO)
+        oferta(60, 1482, 220)
+        texto(campana["producto"], 66, 1560, 46, "SemiBold", AZUL)
+    im.save(AQUI / f"piezas/{tema['id']}-{formato}.jpg", quality=90, optimize=True)
 
 
 def texto_max(d, txt, tam, maximo):

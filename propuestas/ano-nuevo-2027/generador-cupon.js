@@ -252,55 +252,63 @@
     pie(ctx, W, H, acento)
   }
 
-  /* «Extra + Plan Plus» (29/12/2026): el formato de las plantillas HSM con descuento extra. A la izquierda el extra,
-   * sobre qué se suma y cuánto dura; a la derecha la foto de la portada con las caras a la vista y la tarjeta del Plus. */
+  /* «Extra + Plan Plus» (rediseño 30/12/2026, Wilker): el formato de las plantillas HSM con descuento extra. A la
+   * izquierda, panel de color liso con el extra y cuánto dura; a la derecha, lo que incluye el Plus y la ventanilla con
+   * la foto. Sin fundidos. El cupón de Uber va sin monto. */
   const PLUS = [
     ['Asistencia médica hasta USD 100.000', ''],
     ['Reembolso hasta USD 150', 'si tu vuelo se demora o se cancela'],
     ['Salas VIP por demora de +60 min', 'registrando tu vuelo 48 horas antes'],
-    ['Cupón de USD 5 en Uber o Uber Eats', ''],
+    ['Cupón para tu Uber', ''],
   ]
+  function ovalo(ctx, x, y, w, h) {
+    const p = new Path2D(), r = { x: w * .46, y: h * .36 }
+    p.roundRect(x, y, w, h, r)
+    return p
+  }
+  function ventanilla(ctx, foto, x, y, w, h) {
+    ctx.fillStyle = '#fff'; ctx.fill(ovalo(ctx, x, y, w, h))
+    if (!foto) return
+    const bx = w * .1, by = h * .075, iw = w - 2 * bx, ih = h - 2 * by
+    const e = Math.max(iw / foto.width, ih / foto.height), fw = foto.width * e, fh = foto.height * e
+    ctx.save(); ctx.clip(ovalo(ctx, x + bx, y + by, iw, ih))
+    ctx.drawImage(foto, x + bx + (iw - fw) / 2, y + by + (ih - fh) / 2, fw, fh)
+    ctx.restore()
+  }
   function dibujarPlus(cv, d) {
     const { acento } = d.paleta
-    const W = 1600, H = 837, X = 72, MAX = 700
+    const W = 1600, H = 837, AZUL = '#123550', X = 62, PANEL = 690, MAX = PANEL - 2 * X + 20
     cv.width = W; cv.height = H
     const ctx = cv.getContext('2d')
-    ctx.fillStyle = '#0b1f31'; ctx.fillRect(0, 0, W, H)
-    const foto = imgs.fotos[d.foto]
-    if (foto) ctx.drawImage(foto, W - 960, 0, 960, H)
-    if (imgs.logo) { const h = 190; ctx.drawImage(imgs.logo, 34, -6, imgs.logo.width * h / imgs.logo.height, h) }
-    texto(ctx, 'PROMO AÑO NUEVO', X, 236, { peso: 900, tam: 48, max: MAX })
-    const pct = `+${String(d.pct).replace('.', ',')}%`
-    const tam = fit(ctx, pct, 900, 204, 470)
-    ctx.font = `900 ${tam}px "Exo 2"`
-    const ancho = ctx.measureText(pct).width
-    texto(ctx, pct, X - 8, 430, { peso: 900, tam, color: acento })
-    texto(ctx, 'EXTRA', X + ancho + 12, 430, { peso: 900, tam: 92, color: acento, max: MAX - ancho - 4 })
-    texto(ctx, 'sobre tu 65% OFF ya aplicado', X, 512, { peso: 900, tam: 50, max: 640 })
-    if (d.frase) texto(ctx, d.frase, X, 574, { peso: 800, tam: 38, color: '#c9d6e2', max: 640 })
-    const vigencia = d.horas ? `Válido por ${enHoras(d.horas)} desde que respondas` : `Válido hasta: ${fechaCorta(d.vence)}, ${hora12(d.vence)}`
-    const t = fit(ctx, vigencia, 900, 38, 580)
-    ctx.font = `900 ${t}px "Exo 2"`
-    const largo = ctx.measureText(vigencia).width
-    ctx.fillStyle = acento; rr(ctx, X, 620, largo + 56, 78, 39); ctx.fill()
-    texto(ctx, vigencia, X + 28, 620 + 39 + t * .34, { peso: 900, tam: t, color: '#0a1a28' })
-    texto(ctx, d.horas ? 'segurosfly.com' : 'Hora de Bogotá · segurosfly.com', X, 772, { peso: 800, tam: 36, color: '#c9d6e2' })
+    ctx.fillStyle = AZUL; ctx.fillRect(0, 0, W, H)
+    ctx.fillStyle = acento; ctx.fillRect(0, 0, PANEL, H)
+    texto(ctx, 'PROMO AÑO NUEVO', X, 96, { peso: 900, tam: 42, color: AZUL, max: MAX })
+    texto(ctx, `+${String(d.pct).replace('.', ',')}%`, X - 12, 358, { peso: 900, tam: 296, color: AZUL, max: MAX + 14 })
+    texto(ctx, 'EXTRA', X, 466, { peso: 900, tam: 96, color: AZUL, max: MAX })
+    texto(ctx, 'sobre tu 65% OFF', X, 560, { peso: 900, tam: 46, color: AZUL, max: MAX })
+    texto(ctx, 'ya aplicado', X, 614, { peso: 900, tam: 46, color: AZUL, max: MAX })
 
-    // Tarjeta del Plus, por debajo de las caras.
-    const CX = 806, CY = 384, CW = 746, CH = 410
-    ctx.fillStyle = '#fff'; rr(ctx, CX, CY, CW, CH, 26); ctx.fill()
-    ctx.fillStyle = acento; rr(ctx, CX, CY, CW, 74, [26, 26, 0, 0]); ctx.fill()
-    texto(ctx, 'PLAN PLUS', CX + 34, CY + 51, { peso: 900, tam: 40, color: '#0a1a28' })
-    texto(ctx, 'Recomendado para tu viaje', CX + CW - 34, CY + 49, { peso: 800, tam: 31, color: '#0a1a28', alin: 'right' })
-    let y = CY + 74 + 50
+    // Cuánto dura: franja oscura al pie del panel.
+    ctx.fillStyle = '#0b1f31'; ctx.fillRect(0, H - 160, PANEL, 160)
+    texto(ctx, d.horas ? `Válido por ${enHoras(d.horas)}` : `Válido hasta: ${fechaCorta(d.vence)}`, X, H - 86, { peso: 900, tam: 46, max: MAX })
+    texto(ctx, d.horas ? 'desde que respondas' : `${hora12(d.vence)} · hora de Bogotá`, X, H - 38, { peso: 700, tam: 36, max: MAX })
+
+    // Lo que incluye el Plus.
+    const RX = 752, RW = W - RX - 50
+    if (imgs.logo) { const h = 214; ctx.drawImage(imgs.logo, RX - 42, 14, imgs.logo.width * h / imgs.logo.height, h) }
+    ventanilla(ctx, imgs.fotos[d.foto], W - 262, 52, 198, 270)
+    texto(ctx, 'Plan Plus', RX, 284, { peso: 900, tam: 68, max: RW - 230 })
+    texto(ctx, 'Recomendado para tu viaje', RX, 332, { peso: 700, tam: 36, color: acento, max: RW - 230 })
+    let y = 426
     for (const [titulo, detalle] of PLUS) {
-      ctx.fillStyle = '#123550'; ctx.beginPath(); ctx.arc(CX + 54, y - 12, 19, 0, 7); ctx.fill()
-      ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
-      ctx.beginPath(); ctx.moveTo(CX + 45, y - 12); ctx.lineTo(CX + 52, y - 5); ctx.lineTo(CX + 64, y - 19); ctx.stroke()
-      texto(ctx, titulo, CX + 92, y, { peso: 900, tam: 36, color: '#0b1f31', max: CW - 126 })
-      if (detalle) texto(ctx, detalle, CX + 92, y + 38, { peso: 700, tam: 30, color: '#43586a', max: CW - 126 })
-      y += detalle ? 98 : 62
+      ctx.fillStyle = acento; ctx.beginPath(); ctx.arc(RX + 20, y - 13, 20, 0, 7); ctx.fill()
+      ctx.strokeStyle = AZUL; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round'
+      ctx.beginPath(); ctx.moveTo(RX + 11, y - 13); ctx.lineTo(RX + 18, y - 6); ctx.lineTo(RX + 30, y - 20); ctx.stroke()
+      texto(ctx, titulo, RX + 62, y, { peso: 900, tam: 40, max: RW - 62 })
+      if (detalle) texto(ctx, detalle, RX + 62, y + 42, { peso: 700, tam: 33, color: '#d3e0ee', max: RW - 62 })
+      y += detalle ? 106 : 68
     }
+    if (d.frase) texto(ctx, d.frase, RX, H - 38, { peso: 700, tam: 36, color: acento, max: RW })
   }
 
   function dibujarBase(cv, d) {
