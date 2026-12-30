@@ -1,0 +1,138 @@
+{
+  "nombre": "Promo Año Nuevo 2027",
+  "oferta": "65% OFF",
+  "producto": "en tu asistencia de viaje",
+  "vigencia": "Desde el 1 de enero de 2027, hora de Bogotá. Sin fecha de cierre anunciada.",
+  "temas": [
+    {
+      "id": "general",
+      "foto": "general",
+      "nombre": "Apertura de la Promo Año Nuevo",
+      "etiqueta": "General",
+      "uso": "Primer contacto, estado de lanzamiento o plantilla HSM general.",
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Asistencia médica internacional 24/7",
+      "mensaje": "¿Viajas este año? Esta vez sí, con respaldo. En nuestra Promo Año Nuevo tienes 65 % de descuento en tu asistencia de viaje. Dime tu destino y tus fechas y te ayudo a comparar planes."
+    },
+    {
+      "id": "mexico",
+      "foto": "mexico",
+      "nombre": "Clientes en México",
+      "etiqueta": "País",
+      "uso": "Para quien paga desde México. Va con la misma foto de la página que ve allá.",
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Paga con OXXO, SPEI o tarjeta",
+      "mensaje": "¿Viajas este año? En nuestra Promo Año Nuevo tienes 65 % de descuento en tu asistencia de viaje, y puedes pagar con OXXO, SPEI o tarjeta. ¿A dónde vas y en qué fechas?"
+    },
+    {
+      "id": "recuperacion",
+      "foto": "mexico",
+      "nombre": "Recuperar una cotización",
+      "etiqueta": "Seguimiento",
+      "uso": "Para quien ya recibió una cotización. Las de diciembre se recalculan: confirma el precio final antes de enviarlo.",
+      "titulo": [
+        "¿Retomamos",
+        "tu cotización?"
+      ],
+      "apoyo": "Revisa tus opciones con un asesor",
+      "mensaje": "¿Siguen en pie tus fechas de viaje? Puedo actualizar tu cotización con el descuento de la Promo Año Nuevo y enviarte dos opciones con su precio final. ¿Te las paso?"
+    },
+    {
+      "id": "pendiente",
+      "foto": "general",
+      "nombre": "El viaje que quedó pendiente",
+      "etiqueta": "Reactivar",
+      "uso": "Para quien cotizó en 2026 y no compró.",
+      "titulo": [
+        "Ese viaje pendiente,",
+        "que sea *este año*."
+      ],
+      "apoyo": "Asistencia médica internacional 24/7",
+      "mensaje": "¿Te quedó un viaje pendiente el año pasado? Si lo retomas este año, te ayudo a viajar con respaldo: tienes 65 % de descuento en tu asistencia con la Promo Año Nuevo. ¿A dónde quieres ir?"
+    },
+    {
+      "id": "vuelo",
+      "foto": "mexico",
+      "nombre": "Vuelo comprado",
+      "etiqueta": "Antes de viajar",
+      "uso": "Cuando el viajero ya reservó sus pasajes.",
+      "titulo": [
+        "Ya tienes tu vuelo.",
+        "¿Y tu respaldo?"
+      ],
+      "apoyo": "Asistencia médica internacional 24/7",
+      "mensaje": "Ya tienes el vuelo. ¿Revisamos la asistencia para esas fechas? Te ayudo a elegir un plan con asistencia médica internacional 24/7 y el descuento de la Promo Año Nuevo."
+    },
+    {
+      "id": "europa",
+      "foto": "mexico",
+      "nombre": "Viajes a Europa",
+      "etiqueta": "Destino",
+      "uso": "Para consultas sobre Europa y el espacio Schengen.",
+      "titulo": [
+        "¿Europa en tus",
+        "planes de *2027*?"
+      ],
+      "apoyo": "Compara coberturas para tu itinerario",
+      "mensaje": "¿Qué países de Europa vas a visitar? Con tu itinerario y tus fechas puedo mostrarte los planes disponibles y revisar contigo la cobertura que necesitas."
+    },
+    {
+      "id": "argentina",
+      "foto": "general",
+      "nombre": "Viajes a Argentina",
+      "etiqueta": "Destino",
+      "uso": "Para viajeros con destino a Argentina.",
+      "titulo": [
+        "Próxima escala,",
+        "Argentina."
+      ],
+      "apoyo": "Asistencia médica durante tu viaje",
+      "mensaje": "¿Cuándo viajas a Argentina? Puedo cotizar la asistencia para tu estadía y mostrarte qué incluye cada plan con el descuento de la Promo Año Nuevo."
+    },
+    {
+      "id": "esim",
+      "foto": "mexico",
+      "nombre": "Datos al aterrizar",
+      "etiqueta": "eSIM",
+      "uso": "Cuando el viajero pregunta por conectividad.",
+      "titulo": [
+        "Aterriza con",
+        "datos móviles."
+      ],
+      "apoyo": "eSIM incluida en planes seleccionados",
+      "mensaje": "Además de la asistencia médica, hay planes que incluyen una eSIM. ¿A dónde viajas? Te confirmo qué opción aplica para tu destino y cuántos datos incluye."
+    },
+    {
+      "id": "tech",
+      "foto": "general",
+      "nombre": "Viaje con dispositivos",
+      "etiqueta": "Complemento",
+      "uso": "Cuando el viajero lleva laptop, cámara o celular.",
+      "titulo": [
+        "¿Viajas con",
+        "tus equipos?"
+      ],
+      "apoyo": "Tech Protection es un complemento de pago",
+      "mensaje": "Si llevas laptop, cámara o celular, podemos revisar Tech Protection junto con tu asistencia. Te muestro el precio del plan y el del complemento por separado."
+    },
+    {
+      "id": "juntos",
+      "foto": "mexico",
+      "nombre": "Viaje en pareja, familia o grupo",
+      "etiqueta": "Grupo",
+      "uso": "Cuando viaja más de una persona.",
+      "titulo": [
+        "Viajan juntos.",
+        "Van respaldados."
+      ],
+      "apoyo": "Asistencia médica internacional 24/7",
+      "mensaje": "¿Cuántas personas viajan y qué edades tienen? Con el destino y las fechas te preparo las opciones para todos con el descuento de la Promo Año Nuevo."
+    }
+  ]
+}
