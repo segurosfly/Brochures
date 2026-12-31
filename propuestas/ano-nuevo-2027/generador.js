@@ -42,6 +42,22 @@ document.querySelectorAll('[data-imagen]').forEach(boton => {
   };
 });
 
+// Dos diseños con los mismos archivos: «Ventanilla de avión» en piezas/ y «2027 de vidrio» en piezas/vidrio/.
+const selectorDiseno = document.querySelector('#diseno');
+function ponerImagen(caja, archivo) {
+  const vidrio = selectorDiseno.value === 'vidrio';
+  const ruta = (vidrio ? 'piezas/vidrio/' : 'piezas/') + archivo;
+  caja.querySelector('img').src = ruta;
+  caja.querySelector('a').href = caja.querySelector('a.btn').href = ruta;
+  caja.querySelector('a.btn').download = 'ano-nuevo-' + archivo.replace('destino-', '').replace('.jpg', vidrio ? '-vidrio.jpg' : '.jpg');
+  caja.querySelector('[data-imagen]').dataset.imagen = ruta;
+}
+selectorDiseno.addEventListener('change', () => {
+  document.querySelectorAll('#kit .fmt').forEach(caja => {
+    ponerImagen(caja, caja.querySelector('[data-imagen]').dataset.imagen.split('/').pop());
+  });
+});
+
 // Imagen por destino: una tarjeta con las tres piezas; al elegir otro país cambian las imágenes, las descargas y el mensaje.
 const selectorDestino = document.querySelector('#destino');
 function mostrarDestino() {
@@ -50,13 +66,8 @@ function mostrarDestino() {
   const tarjeta = document.querySelector('#tema-destino');
   for (const formato of ['hsm', 'chat', 'estado']) {
     const caja = tarjeta.querySelector('.fmt-' + formato);
-    const ruta = `piezas/destino-${id}-${formato}.jpg`;
-    const img = caja.querySelector('img');
-    img.src = ruta;
-    img.alt = `${nombre} · ${caja.querySelector('.kb b').textContent}`;
-    caja.querySelector('a').href = caja.querySelector('a.btn').href = ruta;
-    caja.querySelector('a.btn').download = `ano-nuevo-${id}-${formato}.jpg`;
-    caja.querySelector('[data-imagen]').dataset.imagen = ruta;
+    ponerImagen(caja, `destino-${id}-${formato}.jpg`);
+    caja.querySelector('img').alt = `${nombre} · ${caja.querySelector('.kb b').textContent}`;
   }
   tarjeta.querySelector('textarea').value = `¿Ya tienes fechas para tu viaje ${window.DESTINOS[id]}? En nuestra Promo Año Nuevo tienes 65 % de descuento en tu asistencia de viaje. Dime cuándo viajas y cuántas personas van, y te ayudo a comparar planes.`;
 }

@@ -169,7 +169,7 @@ def tarjeta(tema):
 def tarjeta_destino():
     """Una sola tarjeta con desplegable: generador.js cambia las imágenes y el mensaje."""
     base = tarjeta({"id": "destino-em", "nombre": "Imagen por destino", "etiqueta": "Destino",
-                    "uso": "La foto de la ventanilla y el titular cambian con el destino.", "mensaje": ""})
+                    "uso": "La foto y el titular cambian con el destino.", "mensaje": ""})
     opciones = "".join(f'<option value="{d["id"]}">{escape(d["nombre"])}</option>' for d in campana["destinos"])
     selector = f'<p class="elige"><label for="destino">Destino del viajero </label><select id="destino">{opciones}</select></p>'
     datos = json.dumps({d["id"]: d["hacia"] for d in campana["destinos"]}, ensure_ascii=False)

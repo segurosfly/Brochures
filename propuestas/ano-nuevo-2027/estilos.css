@@ -79,4 +79,4 @@ iframe{height:clamp(520px,67vh,760px)}.secciones{padding-top:14px;gap:10px 20px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(min-width:861px){.fmts{grid-template-columns:repeat(4,minmax(0,1fr))}.fmt-hsm{grid-column:span 2}}
 #ir-tema{border:1px solid #426071;border-radius:8px;background:#132e42;color:white;padding:8px 12px;font:inherit}
-.elige{margin:0 0 14px;font-weight:700}#destino{border:1px solid #F8B133;border-radius:8px;background:#132e42;color:white;padding:10px 14px;font:inherit;max-width:100%}
+.elige{margin:0 0 14px;font-weight:700}#destino,#diseno{border:1px solid #F8B133;border-radius:8px;background:#132e42;color:white;padding:10px 14px;font:inherit;max-width:100%}
