@@ -311,7 +311,53 @@
     if (d.frase) texto(ctx, d.frase, RX, H - 38, { peso: 700, tam: 36, color: acento, max: RW })
   }
 
+  /* «2027 de vidrio» (30/12/2026, Wilker): la foto con el 2027 ya viene dibujada en piezas/vidrio/<id>-hsm.jpg (vidrio.py);
+   * aquí solo se rehace la franja de abajo con el % adicional, la frase y la duración. */
+  const CORTE_VIDRIO = 607
+  function baseVidrio(foto) {
+    const id = (window.VIDRIO_FOTOS || {})[foto] || 'general'
+    if (!(id in imgs.vidrio)) { imgs.vidrio[id] = null; cargar(`piezas/vidrio/${id}-hsm.jpg`).then((i) => { imgs.vidrio[id] = i; render() }) }
+    return imgs.vidrio[id]
+  }
+  function enDosLineas(ctx, frase) {
+    const p = frase.split(/\s+/); let mejor = [frase, ''], menor = Infinity
+    ctx.font = '900 66px "Exo 2"'
+    for (let i = 1; i < p.length; i++) {
+      const l = [p.slice(0, i).join(' '), p.slice(i).join(' ')], ancho = Math.max(...l.map((t) => ctx.measureText(t).width))
+      if (ancho < menor) { menor = ancho; mejor = l }
+    }
+    return mejor
+  }
+  function dibujarVidrio(cv, d) {
+    const { acento } = d.paleta
+    const W = 1600, H = 837, C = CORTE_VIDRIO, AZUL = '#123550'
+    cv.width = W; cv.height = H
+    const ctx = cv.getContext('2d')
+    ctx.fillStyle = AZUL; ctx.fillRect(0, 0, W, H)
+    const base = baseVidrio(d.foto)
+    if (base) ctx.drawImage(base, 0, 0, W, C, 0, 0, W, C)
+    ctx.fillStyle = acento; ctx.fillRect(W - 640, C, 640, H - C)
+    const pct = `+${String(d.pct).replace('.', ',')}%`, tam = fit(ctx, pct, 900, 142, 372)
+    ctx.font = `900 ${tam}px "Exo 2"`
+    const ancho = ctx.measureText(pct).width
+    texto(ctx, pct, W - 606, C + 132, { peso: 900, tam, color: AZUL })
+    texto(ctx, 'EXTRA', W - 606 + ancho + 16, C + 132, { peso: 900, tam: 54, color: AZUL })
+    texto(ctx, 'sobre tu 65% OFF ya aplicado', W - 602, C + 196, { peso: 600, tam: 38, color: AZUL, max: 560 })
+    const lineas = enDosLineas(ctx, d.frase || 'Este año SÍ viajas con respaldo.')
+    const t = Math.min(...lineas.filter(Boolean).map((l) => fit(ctx, l, 900, 66, 600)))
+    lineas.forEach((l, i) => {
+      let x = 56
+      for (const parte of l.split(/(SÍ)/)) { texto(ctx, parte, x, C + 80 + i * t * 1.04, { peso: 900, tam: t, color: parte === 'SÍ' ? acento : '#fff' }); x += ctx.measureText(parte).width }
+    })
+    texto(ctx, d.horas ? `Válido por ${enHoras(d.horas)} desde que respondas` : `Válido hasta: ${fechaCorta(d.vence)}, ${hora12(d.vence)} (Bogotá)`, 58, C + 200, { peso: 600, tam: 36, max: 860 })
+    if (imgs.logo) { // el archivo del logo trae aire alrededor: se toma solo el dibujo
+      const [lx, ly, lw, lh] = [52, 121, 495, 220], alto = 84, w = lw * alto / lh
+      ctx.drawImage(imgs.logo, lx, ly, lw, lh, W - 680 - w, C + 72 - alto / 2, w, alto)
+    }
+  }
+
   function dibujarBase(cv, d) {
+    if (d.diseno === 'vidrio') return dibujarVidrio(cv, d)
     if (d.diseno === 'plus') return dibujarPlus(cv, d)
     if (d.diseno === 'suma') dibujarSuma(cv, d)
     else if (d.diseno === 'etiqueta') dibujarEtiqueta(cv, d)
@@ -393,7 +439,7 @@
   }
 
   function render() {
-    const plus = $('cu-diseno').value === 'plus'
+    const plus = ['plus', 'vidrio'].includes($('cu-diseno').value)
     if (plus) $('cu-formato').value = 'hsm'
     $('cu-formato').disabled = plus
     for (const [id, ver] of [['cu-horas-campo', $('cu-vig').value === 'horas'], ['cu-vence-campo', $('cu-vig').value === 'fecha'],
@@ -458,6 +504,7 @@
     await Promise.all([document.fonts.load('900 40px "Exo 2"'), document.fonts.load('italic 900 40px "Exo 2"'), document.fonts.load('800 20px "Exo 2"')])
     if (A.fondo) imgs.fondo = await cargar(A.fondo)
     imgs.fotos = {}
+    imgs.vidrio = {}
     for (const [id, src] of Object.entries(A.fotos || {})) imgs.fotos[id] = await cargar(src)
     imgs.logo = await cargar(A.logo)
     imgs.aliados = await Promise.all((A.aliados || []).map(cargar))

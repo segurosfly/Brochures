@@ -244,5 +244,129 @@
       "hacia": "a la India",
       "foto": "in"
     }
+  ],
+  "plantillas": [
+    {
+      "imagen": "general",
+      "nombre": "Promo Año Nuevo 65%",
+      "parte": "HSM - Promo Fin de Año 70%",
+      "vale": "Sin límite de horas",
+      "botones": [
+        "Plan Plus",
+        "Corregir datos",
+        "Hablar con asesor"
+      ],
+      "texto": "¡Hola, viajero! Este año SÍ viajas a [País de destino]: tienes 65% OFF y, con el Plan Plus, 2 regalos 🎁\n\n🚗 Cupón para tu Uber o Uber Eats.\n✈️ Reembolso de hasta USD 150 si tu vuelo se demora o se cancela.\n\nAdemás: asistencia médica internacional 24/7, Salas VIP en demoras de +60 min (registrando tu vuelo 48 horas antes) y eSIM gratis.\n\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\n¿Los datos son correctos? 👇"
+    },
+    {
+      "imagen": "extra-25",
+      "nombre": "25% adicional",
+      "parte": "HSM - 25% Promo Fin de Año",
+      "vale": "2 horas",
+      "extra": 25,
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Válido por 2 horas desde que respondas",
+      "botones": [
+        "Plan Plus",
+        "Plan Smart",
+        "Hablar con asesor"
+      ],
+      "texto": "🚨 ¡Último llamado, viajero! Tienes un 25% adicional para tu viaje a [País de destino] ✈️\n\nSe suma al 65% OFF de la Promo Año Nuevo, ya aplicado.\n\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\nTe compartimos nuestras 2 mejores alternativas, con el valor total para todos los pasajeros:\n\n🔹 Plan Smart: [Invertir Smart]\n⭐ Plan Plus: [Invertir Plus]\n\n⏳ Válido por 2 horas desde que respondas.\n\n¿Los datos son correctos? 👇"
+    },
+    {
+      "imagen": "extra-20",
+      "nombre": "20% adicional",
+      "parte": "HSM - 20% Promo Fin de Año",
+      "vale": "2 horas",
+      "extra": 20,
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Válido por 2 horas desde que respondas",
+      "botones": [
+        "Plan Plus",
+        "Plan Smart",
+        "Hablar con asesor"
+      ],
+      "texto": "⚡ ¡Oferta relámpago, viajero! Tienes un 20% adicional para tu viaje a [País de destino] solo por 2 horas 🎁\n\nEste año SÍ viajas con respaldo ✨\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\nTe presentamos dos opciones ideales para tu viaje, con el precio final para todos los pasajeros. ✈️\n\n🔹 Plan Smart: [Invertir Smart]\nAsistencia médica de hasta USD 60.000 y eSIM gratis.\n\n⭐ Plan Plus: [Invertir Plus]\n✈️ Reembolso de hasta USD 150 si tu vuelo se demora o se cancela\n🚗 Cupón para tu Uber o Uber Eats\n🛋️ Salas VIP en demoras de +60 min, registrando tu vuelo 48 horas antes\n\n⏳ Válido por 2 horas desde que respondas.\n\n¿Los datos son correctos? 👇"
+    },
+    {
+      "imagen": "extra-15",
+      "nombre": "15% adicional",
+      "parte": "HSM - 15% Promo Fin de Año",
+      "vale": "4 horas",
+      "extra": 15,
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Válido por 4 horas desde que respondas",
+      "botones": [
+        "Plan Plus",
+        "Plan Smart",
+        "Hablar con asesor"
+      ],
+      "texto": "¡Hola, viajero! Tienes un 15% adicional para tu viaje a [País de destino] 🎁\nTu próximo destino empieza aquí 🌎\n\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\nConoce las dos alternativas que preparamos para tu viaje, con cobertura y precio total para todos los pasajeros. ✈️\n\n🔹 Plan Smart: [Invertir Smart]\nAsistencia médica de hasta USD 60.000 y eSIM gratis.\n\n⭐ Plan Plus: [Invertir Plus]\n🚗 Cupón para tu Uber o Uber Eats\n🛋️ Salas VIP en demoras de +60 min, registrando tu vuelo 48 horas antes\n\n⏳ Válido por 4 horas desde que respondas.\n\n¿Qué plan deseas contratar para tu viaje? 👇"
+    },
+    {
+      "imagen": "extra-10",
+      "nombre": "10% adicional",
+      "parte": "HSM - 10% Promo Fin de Año",
+      "vale": "4 horas",
+      "extra": 10,
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Válido por 4 horas desde que respondas",
+      "botones": [
+        "Plan Plus",
+        "Plan Smart",
+        "Hablar con asesor"
+      ],
+      "aviso": "La plantilla actual dice «15% adicional»: aquí ya está corregido a 10%.",
+      "texto": "¡Hola, viajero! Tienes un 10% adicional para tu viaje a [País de destino] 🎁\nEmpieza el año viajando tranquilo ✨\n\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\nTe compartimos dos opciones ideales para tu viaje, con sus respectivas coberturas y precios, ya sea que viajes solo o acompañado. ✈️\n\n🔹 Plan Smart: [Invertir Smart]\nAsistencia médica de hasta USD 60.000 y eSIM gratis.\n\n⭐ Plan Plus: [Invertir Plus] y eSIM gratis.\n🛋️ Salas VIP en demoras de +60 min, registrando tu vuelo 48 horas antes\n✈️ Reembolso de hasta USD 150 si tu vuelo se demora o se cancela\n\n⏳ Válido por 4 horas desde que respondas.\n\n¿Qué plan deseas contratar para tu viaje? 👇"
+    },
+    {
+      "imagen": "extra-05",
+      "nombre": "5% adicional",
+      "parte": "HSM - 5% Promo Fin de Año",
+      "vale": "5 horas",
+      "extra": 5,
+      "titulo": [
+        "Este año *SÍ* viajas",
+        "con respaldo."
+      ],
+      "apoyo": "Válido por 5 horas desde que respondas",
+      "botones": [
+        "Plan Plus",
+        "Plan Smart",
+        "Hablar con asesor"
+      ],
+      "texto": "¡Hola, viajero! Aprovecha un 5% de descuento adicional y prepárate para viajar a [País de destino] con tranquilidad. 🎁\n\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\nTe presentamos dos opciones para tu viaje, con coberturas y valores finales todo incluido. ✈️\n\n🔹 Plan Smart: [Invertir Smart]\nAsistencia médica de hasta USD 60.000 y eSIM gratis.\n\n⭐ Plan Plus: [Invertir Plus] y eSIM gratis.\n🛋️ Salas VIP en demoras de +60 min, registrando tu vuelo 48 horas antes\n🚗 Cupón para tu Uber o Uber Eats\n\n🗓️ Lo bueno del año se planea con tiempo ⏳ Válido por 5 horas desde que respondas\n\n¿Qué plan deseas contratar para tu viaje? 👇"
+    },
+    {
+      "imagen": "cotizacion",
+      "ventanilla": "general",
+      "nombre": "Cotización lista",
+      "parte": "SF - HSM Cotización CMS V2",
+      "vale": "5 horas",
+      "titulo": [
+        "Tu cotización",
+        "ya está *lista*."
+      ],
+      "apoyo": "Con asistencia médica internacional 24/7",
+      "botones": [
+        "Sí, comprar ya",
+        "Corregir datos",
+        "Hablar con asesor"
+      ],
+      "aviso": "La plantilla actual todavía lleva la imagen de Cyber Week.",
+      "texto": "¡Hola, viajero! ✈️\n\nTu cotización para tu viaje a [País de destino] está lista.\n\n👥 Pasajeros: [Número de pasajeros]\n📅 Salida: [Salida]\n⏱️ Duración del viaje: [Duración del viaje]\n\nTe recomendamos el Plan Plus para lo que de verdad pasa:\n\n🩺 Una urgencia médica afuera cuesta miles de dólares: tienes hasta USD 100.000.\n🛋️ Si tu vuelo se demora más de 60 min, esperas en una sala VIP sin pagar extra.\n✈️ Si tu vuelo se demora o cancela, te reembolsamos hasta USD 150.\n🧳 Si tu maleta no llega, te damos hasta USD 500 mientras aparece.\n📱 Llegas conectado con tu *eSIM gratis*.\n🚗 Y te regalamos un *cupón para tu Uber o Uber Eats*.\n\n🎁 Responde ahora y activa tu descuento exclusivo por WhatsApp, válido por 5 horas.\n\n¿Con cuál viajas? 👇"
+    }
   ]
 }

@@ -6,7 +6,7 @@ Uso: python3 generar.py            (imágenes por tema + index.html)
 Diseño del 30/12/2026 (Wilker): el 2027 con una ventanilla de avión en el cero; la foto de la ventanilla cambia por tema
 (media/ventana-*.jpg, ya recortadas) y por destino (los mismos 18 de la imagen destacada del enlace de la cotización,
 paginaweb-nextjs/public/images/cotizaciones, en orden de más a menos cotizados). Colores sólidos, sin fundidos. En un título, *así* sale en dorado.
-Las cinco extra-NN-hsm.jpg salen del generador de la página («Extra + Plan Plus»), no de aquí.
+Las cinco extra-NN-hsm.jpg salen del generador de la página («Extra + Plan Plus»), no de aquí. Las de vidrio, de vidrio.py.
 Regla de legibilidad (03/12/2026): en WhatsApp la pieza se ve a ~330 px de ancho, así que nada por debajo de 30 px.
 """
 import base64
@@ -166,6 +166,17 @@ def tarjeta(tema):
     return f'''<article class="tema" id="tema-{tema['id']}"><h3>{escape(tema["nombre"])} <span class="tag">{escape(tema["etiqueta"])}</span><small>{escape(tema["uso"])}</small></h3><div class="fmts">{''.join(ficha)}</div><div class="msg"><div class="mh"><b>Mensaje sugerido</b><button class="no-print" data-texto>Copiar texto</button></div><textarea aria-label="Mensaje de {escape(tema["nombre"])}" readonly rows="3">{escape(tema["mensaje"])}</textarea></div></article>'''
 
 
+def tarjeta_plantilla(p):
+    """Sección 4: una plantilla de Kommo con sus dos imágenes, el texto final y los botones."""
+    ficha = ""
+    for diseno, ruta in (("Ventanilla de avión", f"piezas/{p.get('ventanilla', p['imagen'])}-hsm.jpg"), ("2027 de vidrio", f"piezas/vidrio/{p['imagen']}-hsm.jpg")):
+        baja = f"hsm-{p['imagen']}{'-vidrio' if 'vidrio/' in ruta else ''}.jpg"
+        ficha += f'''<div class="fmt"><a href="{ruta}" target="_blank" rel="noopener"><img loading="lazy" width="1600" height="837" style="height:auto" src="{ruta}" alt="{escape(p['nombre'])} · {diseno}"></a><div class="kb"><b>{diseno}</b><div class="acciones no-print"><button data-imagen="{ruta}">Copiar imagen</button><a class="btn" href="{ruta}" download="{baja}">Descargar</a></div></div></div>'''
+    aviso = f'<p class="aviso">{escape(p["aviso"])}</p>' if p.get("aviso") else ""
+    botones = " · ".join(map(escape, p["botones"]))
+    return f'''<article class="tema plantilla" id="hsm-{p['imagen']}"><h3>{escape(p["nombre"])} <span class="tag">{escape(p["vale"])}</span><small>Reemplaza a «{escape(p["parte"])}»</small></h3>{aviso}<div class="fmts dos">{ficha}</div><div class="msg"><div class="mh"><b>Texto de la plantilla</b><button class="no-print" data-texto>Copiar texto</button></div><textarea aria-label="Texto de {escape(p["nombre"])}" readonly rows="{p["texto"].count(chr(10)) + 2}">{escape(p["texto"])}</textarea><p><b>Botones:</b> {botones}</p></div></article>'''
+
+
 def tarjeta_destino():
     """Una sola tarjeta con desplegable: generador.js cambia las imágenes y el mensaje."""
     base = tarjeta({"id": "destino-em", "nombre": "Imagen por destino", "etiqueta": "Destino",
@@ -184,4 +195,4 @@ if __name__ == "__main__":
                 pieza(tema, formato)
     plantilla = (AQUI / "pagina.html").read_text()
     opciones = ['<option value="tema-destino">Imagen por destino</option>'] + [f'<option value="tema-{t["id"]}">{escape(t["nombre"])}</option>' for t in campana["temas"]]
-    (AQUI / "index.html").write_text(plantilla.replace("<!--OPCIONES-->", "".join(opciones)).replace("<!--PIEZAS-->", "\n".join([tarjeta_destino(), *map(tarjeta, campana["temas"])])).replace("<!--FOTOS-DESTINO-->", "".join(f'<option value="{d["foto"]}">{escape(d["nombre"])}</option>' for d in campana["destinos"])))
+    (AQUI / "index.html").write_text(plantilla.replace("<!--OPCIONES-->", "".join(opciones)).replace("<!--PIEZAS-->", "\n".join([tarjeta_destino(), *map(tarjeta, campana["temas"])])).replace("<!--PLANTILLAS-->", "\n".join(map(tarjeta_plantilla, campana["plantillas"]))).replace("<!--VIDRIO-FOTOS-->", json.dumps({"pareja": "recuperacion", "mujer": "mexico", "familia": "juntos", "mayores": "vuelo", "metro": "esim", "ala": "general", **{d["foto"]: "destino-" + d["id"] for d in campana["destinos"]}})).replace("<!--FOTOS-DESTINO-->", "".join(f'<option value="{d["foto"]}">{escape(d["nombre"])}</option>' for d in campana["destinos"])))
