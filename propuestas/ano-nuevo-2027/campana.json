@@ -134,5 +134,115 @@
       "apoyo": "Asistencia médica internacional 24/7",
       "mensaje": "¿Cuántas personas viajan y qué edades tienen? Con el destino y las fechas te preparo las opciones para todos con el descuento de la Promo Año Nuevo."
     }
+  ],
+  "destinos": [
+    {
+      "id": "em",
+      "nombre": "Europa",
+      "hacia": "a Europa",
+      "foto": "em"
+    },
+    {
+      "id": "us",
+      "nombre": "Estados Unidos",
+      "hacia": "a Estados Unidos",
+      "foto": "us"
+    },
+    {
+      "id": "es",
+      "nombre": "España",
+      "hacia": "a España",
+      "foto": "es"
+    },
+    {
+      "id": "ar",
+      "nombre": "Argentina",
+      "hacia": "a Argentina",
+      "foto": "ar"
+    },
+    {
+      "id": "mx",
+      "nombre": "México",
+      "hacia": "a México",
+      "foto": "mx"
+    },
+    {
+      "id": "co",
+      "nombre": "Colombia",
+      "hacia": "a Colombia",
+      "foto": "co"
+    },
+    {
+      "id": "br",
+      "nombre": "Brasil",
+      "hacia": "a Brasil",
+      "foto": "br"
+    },
+    {
+      "id": "do",
+      "nombre": "República Dominicana",
+      "hacia": "a República Dominicana",
+      "foto": "do"
+    },
+    {
+      "id": "cl",
+      "nombre": "Chile",
+      "hacia": "a Chile",
+      "foto": "cl"
+    },
+    {
+      "id": "pa",
+      "nombre": "Panamá",
+      "hacia": "a Panamá",
+      "foto": "pa"
+    },
+    {
+      "id": "fr",
+      "nombre": "Francia",
+      "hacia": "a Francia",
+      "foto": "paris"
+    },
+    {
+      "id": "ca",
+      "nombre": "Canadá",
+      "hacia": "a Canadá",
+      "foto": "ca"
+    },
+    {
+      "id": "jp",
+      "nombre": "Japón",
+      "hacia": "a Japón",
+      "foto": "jp"
+    },
+    {
+      "id": "it",
+      "nombre": "Italia",
+      "hacia": "a Italia",
+      "foto": "it"
+    },
+    {
+      "id": "pe",
+      "nombre": "Perú",
+      "hacia": "a Perú",
+      "foto": "machu"
+    },
+    {
+      "id": "pt",
+      "nombre": "Portugal",
+      "hacia": "a Portugal",
+      "foto": "pt"
+    },
+    {
+      "id": "ch",
+      "nombre": "Suiza",
+      "hacia": "a Suiza",
+      "foto": "zermatt"
+    },
+    {
+      "id": "in",
+      "nombre": "India",
+      "hacia": "a la India",
+      "foto": "in"
+    }
   ]
 }

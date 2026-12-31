@@ -4,7 +4,8 @@ Uso: python3 generar.py            (imágenes por tema + index.html)
      python3 generar.py --pagina   (solo index.html)
 
 Diseño del 30/12/2026 (Wilker): el 2027 con una ventanilla de avión en el cero; la foto de la ventanilla cambia por tema
-(media/ventana-*.jpg, ya recortadas). Colores sólidos, sin fundidos. En un título, *así* sale en dorado.
+(media/ventana-*.jpg, ya recortadas) y por destino (los mismos 18 de la imagen destacada del enlace de la cotización,
+paginaweb-nextjs/public/images/cotizaciones, en orden de más a menos cotizados). Colores sólidos, sin fundidos. En un título, *así* sale en dorado.
 Las cinco extra-NN-hsm.jpg salen del generador de la página («Extra + Plan Plus»), no de aquí.
 Regla de legibilidad (03/12/2026): en WhatsApp la pieza se ve a ~330 px de ancho, así que nada por debajo de 30 px.
 """
@@ -23,7 +24,7 @@ campana = json.loads((AQUI / "campana.json").read_text())
 AZUL, ORO = "#123550", "#F8B133"
 FORMATOS = {"hsm": (1600, 837), "chat": (1080, 1080), "estado": (1080, 1920)}
 # Fotos que ofrece el generador para «Extra + Plan Plus».
-FOTOS_EXTRA = ["pareja", "mujer", "familia", "ala", "paris", "metro"]
+FOTOS_EXTRA = ["pareja", "mujer", "familia", "ala", "mayores", "metro"]
 
 
 def fuente(estilo, tam):
@@ -74,9 +75,9 @@ def recursos():
     datos = json.loads(js[js.index("{"):js.rindex("}") + 1])
     datos.pop("fondo", None)
     datos["fotos"] = {}
-    for foto in FOTOS_EXTRA:
+    for foto in FOTOS_EXTRA + [d["foto"] for d in campana["destinos"]]:
         chico = io.BytesIO()
-        Image.open(AQUI / f"media/ventana-{foto}.jpg").convert("RGB").resize((350, 507), Image.Resampling.LANCZOS).save(chico, "JPEG", quality=86, optimize=True)
+        Image.open(AQUI / f"media/ventana-{foto}.jpg").convert("RGB").resize((240, 347), Image.Resampling.LANCZOS).save(chico, "JPEG", quality=84, optimize=True)
         datos["fotos"][foto] = "data:image/jpeg;base64," + base64.b64encode(chico.getvalue()).decode()
     ruta.write_text("window.CUPON_ASSETS=" + json.dumps(datos) + ";\n")
 
@@ -142,6 +143,12 @@ def pieza(tema, formato):
     im.save(AQUI / f"piezas/{tema['id']}-{formato}.jpg", quality=90, optimize=True)
 
 
+def por_destino(destino):
+    """El destino como un tema más: misma pieza, con su foto y su nombre en el titular."""
+    return {"id": f"destino-{destino['id']}", "foto": destino["foto"],
+            "titulo": ["Este año *SÍ* viajas", destino["hacia"] + "."], "apoyo": "Con asistencia médica internacional 24/7"}
+
+
 def texto_max(d, txt, tam, maximo):
     limpio = txt.replace("*", "")
     while d.textlength(limpio, font=fuente("Black", tam)) > maximo and tam > 40:
@@ -159,12 +166,22 @@ def tarjeta(tema):
     return f'''<article class="tema" id="tema-{tema['id']}"><h3>{escape(tema["nombre"])} <span class="tag">{escape(tema["etiqueta"])}</span><small>{escape(tema["uso"])}</small></h3><div class="fmts">{''.join(ficha)}</div><div class="msg"><div class="mh"><b>Mensaje sugerido</b><button class="no-print" data-texto>Copiar texto</button></div><textarea aria-label="Mensaje de {escape(tema["nombre"])}" readonly rows="3">{escape(tema["mensaje"])}</textarea></div></article>'''
 
 
+def tarjeta_destino():
+    """Una sola tarjeta con desplegable: generador.js cambia las imágenes y el mensaje."""
+    base = tarjeta({"id": "destino-em", "nombre": "Imagen por destino", "etiqueta": "Destino",
+                    "uso": "La foto de la ventanilla y el titular cambian con el destino.", "mensaje": ""})
+    opciones = "".join(f'<option value="{d["id"]}">{escape(d["nombre"])}</option>' for d in campana["destinos"])
+    selector = f'<p class="elige"><label for="destino">Destino del viajero </label><select id="destino">{opciones}</select></p>'
+    datos = json.dumps({d["id"]: d["hacia"] for d in campana["destinos"]}, ensure_ascii=False)
+    return base.replace('id="tema-destino-em"', 'id="tema-destino"').replace("</h3>", "</h3>" + selector, 1) + f"<script>window.DESTINOS={datos}</script>"
+
+
 if __name__ == "__main__":
     if "--pagina" not in sys.argv:
         recursos()
-        for tema in campana["temas"]:
+        for tema in campana["temas"] + [por_destino(d) for d in campana["destinos"]]:
             for formato in FORMATOS:
                 pieza(tema, formato)
     plantilla = (AQUI / "pagina.html").read_text()
-    opciones = [f'<option value="tema-{t["id"]}">{escape(t["nombre"])}</option>' for t in campana["temas"]]
-    (AQUI / "index.html").write_text(plantilla.replace("<!--OPCIONES-->", "".join(opciones)).replace("<!--PIEZAS-->", "\n".join(map(tarjeta, campana["temas"]))))
+    opciones = ['<option value="tema-destino">Imagen por destino</option>'] + [f'<option value="tema-{t["id"]}">{escape(t["nombre"])}</option>' for t in campana["temas"]]
+    (AQUI / "index.html").write_text(plantilla.replace("<!--OPCIONES-->", "".join(opciones)).replace("<!--PIEZAS-->", "\n".join([tarjeta_destino(), *map(tarjeta, campana["temas"])])).replace("<!--FOTOS-DESTINO-->", "".join(f'<option value="{d["foto"]}">{escape(d["nombre"])}</option>' for d in campana["destinos"])))

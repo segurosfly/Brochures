@@ -41,3 +41,24 @@ document.querySelectorAll('[data-imagen]').forEach(boton => {
     }
   };
 });
+
+// Imagen por destino: una tarjeta con las tres piezas; al elegir otro país cambian las imágenes, las descargas y el mensaje.
+const selectorDestino = document.querySelector('#destino');
+function mostrarDestino() {
+  const id = selectorDestino.value;
+  const nombre = selectorDestino.selectedOptions[0].textContent;
+  const tarjeta = document.querySelector('#tema-destino');
+  for (const formato of ['hsm', 'chat', 'estado']) {
+    const caja = tarjeta.querySelector('.fmt-' + formato);
+    const ruta = `piezas/destino-${id}-${formato}.jpg`;
+    const img = caja.querySelector('img');
+    img.src = ruta;
+    img.alt = `${nombre} · ${caja.querySelector('.kb b').textContent}`;
+    caja.querySelector('a').href = caja.querySelector('a.btn').href = ruta;
+    caja.querySelector('a.btn').download = `ano-nuevo-${id}-${formato}.jpg`;
+    caja.querySelector('[data-imagen]').dataset.imagen = ruta;
+  }
+  tarjeta.querySelector('textarea').value = `¿Ya tienes fechas para tu viaje ${window.DESTINOS[id]}? En nuestra Promo Año Nuevo tienes 65 % de descuento en tu asistencia de viaje. Dime cuándo viajas y cuántas personas van, y te ayudo a comparar planes.`;
+}
+selectorDestino.addEventListener('change', mostrarDestino);
+mostrarDestino();
